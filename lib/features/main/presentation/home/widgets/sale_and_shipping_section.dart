@@ -23,7 +23,10 @@ class SaleAndShippingSection extends StatelessWidget {
         const SizedBox(height: 8),
         const Spacer(),
         Text(
-          LocaleKeys.home_discountPercentage.tr(context: context),
+          LocaleKeys.home_discountPercentage.tr(
+            context: context,
+            namedArgs: {"percentage": "35"},
+          ),
           style: AppStyles.textStyle19Bold.copyWith(color: colorScheme.surface),
         ),
         const SizedBox(height: 25),
