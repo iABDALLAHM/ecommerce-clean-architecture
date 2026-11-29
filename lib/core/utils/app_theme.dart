@@ -10,7 +10,6 @@ abstract class AppTheme {
     scaffoldBackgroundColor: AppColors.whitebackground,
 
     dividerTheme: DividerThemeData(color: AppColors.dividerColor),
-
     colorScheme: ColorScheme.light(
       // اللون الأساسي للتطبيق
       primary: AppColors.primaryColor,
@@ -35,7 +34,7 @@ abstract class AppTheme {
       outline: AppColors.iconArrowBorder,
       outlineVariant: AppColors.iconArrowBorder,
       // #############################################################################################
-      surface: AppColors.backgroundColorImage,
+      surface: AppColors.whitebackground,
       onSurface: AppColors.surfaceDark,
       onSurfaceVariant: AppColors.textFieldBorderColor,
       surfaceBright: AppColors.itemDetailsInfoBoxColor,
