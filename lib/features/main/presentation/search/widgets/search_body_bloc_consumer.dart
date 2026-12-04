@@ -9,7 +9,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchBodyBlocConsumer extends StatelessWidget {
   const SearchBodyBlocConsumer({super.key, required this.searchController});
+
   final TextEditingController searchController;
+  
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SearchCubit, SearchStates>(

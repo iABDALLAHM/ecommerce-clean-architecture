@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
@@ -12,11 +13,6 @@ class PaymentMethodSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var cardEntity = context.watch<CheckOutCubit>().orderEntity.cardEntity;
-    var paymentMethod = context
-        .watch<CheckOutCubit>()
-        .orderEntity
-        .paymentMethod;
     var payWithCash = context.watch<CheckOutCubit>().orderEntity.payWithCash;
     var colorScheme = Theme.of(context).colorScheme;
     var languageCode = context.locale.languageCode;
@@ -25,7 +21,7 @@ class PaymentMethodSummary extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 5, horizontal: 9),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4),
-        color: colorScheme.tertiaryFixedDim,
+        color: colorScheme.surfaceContainerLowest,
       ),
       child: Column(
         children: [
@@ -37,14 +33,14 @@ class PaymentMethodSummary extends StatelessWidget {
                 style: AppStyles.textStyle13Bold,
               ),
               Spacer(),
-              Icon(Icons.edit_outlined, color: colorScheme.surfaceBright),
+              Icon(Icons.edit_outlined, color: colorScheme.outline),
               const SizedBox(width: 6),
               Text(
                 LocaleKeys.checkout_paymentMethodEditButton.tr(
                   context: context,
                 ),
                 style: AppStyles.textStyle13SemiBold.copyWith(
-                  color: colorScheme.surfaceBright,
+                  color: context.colors.textHint,
                 ),
               ),
             ],
@@ -69,12 +65,16 @@ class PaymentMethodSummary extends StatelessWidget {
           //     ),
           //   ],
           // ),
+
           Row(
             children: [
               Spacer(),
               payWithCash == true
                   ? Text(
                       languageCode == arabicLanguageCode ? "الدفع كاش" : "Cash",
+                      style: AppStyles.textStyle13Regular.copyWith(
+                        color: colorScheme.outline,
+                      ),
                     )
                   : Image.asset(
                       Assets.stripePaymentMethod,

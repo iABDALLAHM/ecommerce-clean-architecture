@@ -4,65 +4,58 @@ import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppTheme {
+  static const Color seedColor = Color(0xFF1B5E37);
   static ThemeData lightTheme = ThemeData(
     fontFamily: kFontFamily,
-    brightness: Brightness.light,
-    scaffoldBackgroundColor: AppColors.whitebackground,
 
-    dividerTheme: DividerThemeData(color: AppColors.dividerColor),
-    colorScheme: ColorScheme.light(
-      // اللون الأساسي للتطبيق
-      primary: AppColors.primaryColor,
-      // لون النص أو الأيقونة فوق الـ primary
-      onPrimary: Colors.white,
-      // درجة فاتحة وناعمة من اللون الأساسي
-      primaryContainer: AppColors.primaryContainer,
-      //لون أساسي ثابت لا يتغير إطلاقاً بين ال ـ Light والـ Dark Mode (بيفضل نفس الدرجة في الليل والنهار).
-      primaryFixed: AppColors.primaryFixed,
+    colorScheme: ColorScheme.fromSeed(
+      brightness: Brightness.light,
+      seedColor: seedColor,
 
-      // #############################################################################################
+      surface: Color(0xFFFFFFFF),
+      surfaceContainer: Color(0xFFF9FAFA), // TextFieldsFillColor
+      surfaceContainerLowest: Color(0xFFF3F5F7), // card Color
+      surfaceContainerHigh: Color(0xFFF1F1F5), //
+      onSurfaceVariant: Color(0xFFC9CECF), // onSurfaces
+      onSurface: Color(0xFF0C0D0D),
+      outlineVariant: Color(0xFFE6E9EA),
+      outline: Color(0xFF4E5556),
 
-      // لون البراند الثاني
-      secondary: AppColors.secondryColor,
-      // خلفية ناعمة مشتقة من اللون الثانوي.
-      secondaryContainer: AppColors.secondaryContainer,
+      primary: Color(0xFF1B5E37),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFEEF8ED),
+      onPrimaryContainer: Color(0xFF1B5E37),
 
-      // #############################################################################################
-      shadow: AppColors.surfaceDark.withOpacity(0.08),
+      secondary: Color(0xFFFFB400),
+      onSecondary: Color(0xFFFFFFFF),
+      secondaryContainer: Color(0xFFF4A91F),
+      onSecondaryContainer: Color(0xFFFFFFFF),
 
-      // #############################################################################################
-      outline: AppColors.iconArrowBorder,
-      outlineVariant: AppColors.iconArrowBorder,
-      // #############################################################################################
-      surface: AppColors.whitebackground,
-      onSurface: AppColors.surfaceDark,
-      onSurfaceVariant: AppColors.textFieldBorderColor,
-      surfaceBright: AppColors.itemDetailsInfoBoxColor,
-
-      // #############################################################################################
-      tertiary: AppColors.forgetPasswordTextColor,
-      tertiaryContainer: AppColors.hintTextFieldColor,
-      tertiaryFixed: Color(0xffEEEEEE),
-      tertiaryFixedDim: AppColors.lightBackground,
-
-      // #############################################################################################
-      error: AppColors.textFieldErrorBorderColor,
+      error: Color(0xffF43F5E),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFF1F2),
+      onErrorContainer: Color(0xFFE11D48),
     ),
+    extensions: [AppColors.light],
 
     appBarTheme: AppBarTheme(
+      
       centerTitle: true,
       elevation: 0,
-      titleTextStyle: AppStyles.textStyle19Bold,
-      backgroundColor: AppColors.whitebackground,
+      titleTextStyle: AppStyles.textStyle19Bold.copyWith(
+        fontFamily: kFontFamily,
+        color: Color(0xFF0C0D0D),
+      ),
+      backgroundColor: Color(0xFFFFFFFF),
     ),
 
     switchTheme: SwitchThemeData(
       padding: EdgeInsets.zero,
       thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return AppColors.whitebackground;
+          return Color(0xFFFFFFFF);
         }
-        return AppColors.whitebackground;
+        return Color(0xFFFFFFFF);
       }),
 
       trackOutlineColor: WidgetStateProperty.resolveWith<Color>((states) {
@@ -74,9 +67,9 @@ abstract class AppTheme {
 
       trackColor: WidgetStateProperty.resolveWith<Color>((states) {
         if (states.contains(WidgetState.selected)) {
-          return AppColors.primaryColor;
+          return Color(0xff1B5E37);
         }
-        return AppColors.hintTextFieldColor;
+        return AppColors.light.textHint;
       }),
     ),
 
@@ -85,213 +78,99 @@ abstract class AppTheme {
         padding: EdgeInsets.zero,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        backgroundColor: AppColors.primaryColor,
-        foregroundColor: AppColors.whitebackground,
+        backgroundColor: Color(0xff1B5E37),
+        foregroundColor: Color(0xFFFFFFFF),
       ),
     ),
 
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         elevation: 0,
-        backgroundColor: AppColors.whitebackground,
-        foregroundColor: AppColors.surfaceDark,
-        side: BorderSide(color: AppColors.bottonColorBorder),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        backgroundColor: Color(0xFFFFFFFF),
+        foregroundColor: Color(0xFF0C0D0D),
+        side: BorderSide(color: Color(0xFFDDDFDF)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     ),
-
     inputDecorationTheme: InputDecorationTheme(
       counterStyle: AppStyles.textStyle13Regular.copyWith(
-        color: AppColors.hintTextFieldColor,
+        color: AppColors.light.textHint,
       ),
       filled: true,
-      fillColor: AppColors.numberInputFillColor,
-      suffixIconColor: AppColors.passwordVisibleIconColor,
-      prefixIconColor: AppColors.passwordVisibleIconColor,
+      fillColor: Color(0xFFF9FAFA),
+      suffixIconColor: Color(0xFFC9CECF),
+      prefixIconColor: Color(0xFF0C0D0D),
 
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 1),
+        borderSide: BorderSide(color: Color(0xFFE6E9EA), width: 1),
       ),
 
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 1),
+        borderSide: BorderSide(color: Color(0xFFE6E9EA), width: 1),
       ),
 
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 1),
+        borderSide: BorderSide(color: Color(0xFFE6E9EA), width: 1),
       ),
 
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(
-          color: AppColors.textFieldErrorBorderColor,
-          width: 1,
-        ),
+        borderSide: BorderSide(color: Color(0xffF43F5E), width: 1),
       ),
 
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(color: AppColors.textFieldBorderColor, width: 1),
+        borderSide: BorderSide(color: Color(0xFFE6E9EA), width: 1),
       ),
 
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(4),
-        borderSide: BorderSide(
-          color: AppColors.textFieldErrorBorderColor,
-          width: 1,
-        ),
+        borderSide: BorderSide(color: Color(0xffF43F5E), width: 1),
       ),
 
       errorStyle: TextStyle(fontSize: 0),
       hintStyle: AppStyles.textStyle13Bold.copyWith(
-        color: AppColors.hintTextFieldColor,
+        color: AppColors.light.textHint,
       ),
     ),
   );
 
-  static ThemeData darkTheme = ThemeData(
+  static final ThemeData darkTheme = ThemeData(
     fontFamily: kFontFamily,
-    brightness: Brightness.dark,
-    scaffoldBackgroundColor: const Color(
-      0xFF0F172A,
-    ), // Slate 900 كخلفية أساسية مريحة للعين
-
-    dividerTheme: const DividerThemeData(
-      color: Color(0xFF334155), // Slate 700 للفواصل والحدود الناعمة
-      thickness: 1,
+    textTheme: TextTheme(
+      headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+      titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+      bodyLarge: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+      bodyMedium: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+      bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+      labelLarge: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      labelSmall: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
     ),
-
-    colorScheme: ColorScheme.dark(
-      // اللون الأساسي للبراند في الوضع الليلي (أخضر زمردي ناصع ومتوهج)
-      primary: const Color(0xFF22C55E), // Emerald 500
-      // لون النص أو الأيقونة فوق الـ primary
-      onPrimary: Colors.white,
-      // درجة أغمق للأسطح المعتمدة على اللون الأساسي
-      primaryContainer: const Color(0xFF14532D), // Emerald 900
-      // لون أساسي ثابت لا يتغير بين الـ Light والـ Dark Mode
-      primaryFixed: AppColors.primaryFixed,
-
-      // #############################################################################################
-      // لون البراند الثاني (برتقالي دافئ)
-      secondary: const Color(0xFFF97316),
-      // خلفية مشتقة من الثانوي في الوضع الليلي
-      secondaryContainer: const Color(0xFF7C2D12),
-
-      // #############################################################################################
-      shadow: Colors.black.withOpacity(0.4),
-
-      // #############################################################################################
-      outline: const Color(0xFF334155), // حدود الأيقونات والأسطح
-      outlineVariant: const Color(0xFF1E293B), // حدود ثانوية خافتة
-      // #############################################################################################
-      // أسطح البطاقات والحاويات المرتفعة
-      surface: const Color(0xFF1E293B), // Slate 800
-      onSurface: const Color(0xFFF8FAFC), // نص أساسي ناصع وقابل للقراءة
-      onSurfaceVariant: const Color(0xFF94A3B8), // نص ثانوي رمادي هادئ
-      surfaceBright: const Color(
-        0xFF334155,
-      ), // سطح الحقول المحددة أو بطاقات التفاصيل
-      // #############################################################################################
-      tertiary: const Color(0xFF34D399), // روابط الإجراءات مثل نسيت كلمة المرور
-      tertiaryContainer: const Color(
-        0xFF64748B,
-      ), // Slate 500 للتلميحات المساعدة
-      tertiaryFixed: const Color(
-        0xFF1E293B,
-      ), // أزرار العداد أو البطاقات المصغرة
-      tertiaryFixedDim: const Color(0xFF0F172A),
-
-      // #############################################################################################
-      error: const Color(0xFFEF4444), // أحمر التحذيرات والأخطاء
+    colorScheme: ColorScheme.fromSeed(
+      brightness: Brightness.dark,
+      seedColor: seedColor,
+      primary: Color(0xff059669),
+      onPrimary: Color(0xffFFFFFF),
+      primaryContainer: Color(0xff064E3B),
+      onPrimaryContainer: Color(0xFF34D399),
+      surface: Color(0xff0F172A),
+      surfaceContainerLowest: Color(0xff1E293B),
+      surfaceContainer: Color(0xFF0F172A).withValues(alpha: 0.80),
+      onSurface: Color(0xffF8FAFC),
+      onSurfaceVariant: Color(0xff94A3B8),
+      outline: Color(0xff475569),
+      outlineVariant: Color(0xff334155),
+      error: Color(0xffF43F5E),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0x1AF43F5E),
+      onErrorContainer: Color(0xFFFB7185),
     ),
-
-    appBarTheme: AppBarTheme(
-      centerTitle: true,
-      elevation: 0,
-      titleTextStyle: AppStyles.textStyle19Bold.copyWith(
-        color: const Color(0xFFF8FAFC),
-      ),
-      backgroundColor: const Color(0xFF0F172A),
-      iconTheme: const IconThemeData(color: Color(0xFFF8FAFC)),
-    ),
-
-    switchTheme: SwitchThemeData(
-      padding: EdgeInsets.zero,
-      thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (states.contains(WidgetState.selected)) {
-          return Colors.white;
-        }
-        return const Color(0xFF94A3B8);
-      }),
-      trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
-      trackColor: WidgetStateProperty.resolveWith<Color>((states) {
-        if (states.contains(WidgetState.selected)) {
-          return const Color(0xFF22C55E);
-        }
-        return const Color(0xFF334155);
-      }),
-    ),
-
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.zero,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        backgroundColor: const Color(0xFF16A34A), // Emerald 600
-        foregroundColor: Colors.white,
-      ),
-    ),
-
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        elevation: 0,
-        backgroundColor: const Color(0xFF1E293B),
-        foregroundColor: const Color(0xFFF8FAFC),
-        side: const BorderSide(color: Color(0xFF334155)),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-    ),
-
-    inputDecorationTheme: InputDecorationTheme(
-      counterStyle: AppStyles.textStyle13Regular.copyWith(
-        color: const Color(0xFF64748B),
-      ),
-      filled: true,
-      fillColor: const Color(0xFF1E293B), // خلفية الحقل الداكنة
-      suffixIconColor: const Color(0xFF94A3B8),
-      prefixIconColor: const Color(0xFF94A3B8),
-
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF334155), width: 1),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF334155), width: 1),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF22C55E), width: 1.5),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFFEF4444), width: 1.5),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFF1E293B), width: 1),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xFFEF4444), width: 1),
-      ),
-      errorStyle: const TextStyle(fontSize: 0),
-      hintStyle: AppStyles.textStyle13Bold.copyWith(
-        color: const Color(0xFF64748B),
-      ),
-    ),
+    extensions: [AppColors.dark],
   );
 }

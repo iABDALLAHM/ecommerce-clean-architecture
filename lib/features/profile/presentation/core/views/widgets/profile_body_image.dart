@@ -30,9 +30,12 @@ class _ProfileBodyImageState extends State<ProfileBodyImage> {
         BlocBuilder<GetUserDataCubit, GetUserDataState>(
           builder: (context, state) {
             if (state is SuccessGetUserDataState) {
-              return CircleAvatar(
-                radius: 30,
-                backgroundImage: NetworkImage(state.userEntity.userImage),
+              return SizedBox(
+                width: 48,
+                height: 48,
+                child: ClipOval(
+                  child: Image.network(state.userEntity.userImage),
+                ),
               );
             }
             return CircleAvatar(
@@ -43,7 +46,7 @@ class _ProfileBodyImageState extends State<ProfileBodyImage> {
           },
         ),
         Positioned(
-          top: 50,
+          top: 30,
           left: 0,
           right: 0,
           child: Container(
@@ -55,7 +58,7 @@ class _ProfileBodyImageState extends State<ProfileBodyImage> {
             child: Container(
               padding: EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: colorScheme.surface,
+                color: colorScheme.surfaceContainerLowest,
                 shape: BoxShape.circle,
               ),
               child: SvgPicture.asset(Assets.imagesCameraIcon),

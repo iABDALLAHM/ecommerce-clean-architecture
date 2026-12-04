@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/get_specific_date.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -12,7 +13,6 @@ class OrderDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     var languageCode = context.locale.languageCode;
 
     var myOrderEntity = context.read<OrderEntity>();
@@ -27,7 +27,7 @@ class OrderDetails extends StatelessWidget {
         Text(
           "${LocaleKeys.profile_myOrdersPageOrderdAt.tr(context: context)} ${getSpecificDate(date: myOrderEntity.date, context: context)}",
           style: AppStyles.textStyle11Regular.copyWith(
-            color: colorScheme.tertiaryContainer,
+            color: context.colors.textHint,
           ),
         ),
         const SizedBox(height: 6),
@@ -41,7 +41,7 @@ class OrderDetails extends StatelessWidget {
                       context: context,
                     ),
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.tertiaryContainer,
+                      color: context.colors.textHint,
                     ),
                   ),
                   TextSpan(

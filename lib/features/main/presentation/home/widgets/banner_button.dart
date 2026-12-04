@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
@@ -8,15 +9,14 @@ class BannerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return SizedBox(
       height: 40,
       width: 116,
       child: ElevatedButton(
         onPressed: () {},
         style: ElevatedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
-          backgroundColor: colorScheme.background,
+          backgroundColor: context.colorScheme.surface,
+
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(4),
@@ -24,7 +24,9 @@ class BannerButton extends StatelessWidget {
         ),
         child: Text(
           LocaleKeys.home_bannerButtom.tr(context: context),
-          style: AppStyles.textStyle13Bold,
+          style: AppStyles.textStyle13Bold.copyWith(
+            color: context.colorScheme.onSurface,
+          ),
         ),
       ),
     );

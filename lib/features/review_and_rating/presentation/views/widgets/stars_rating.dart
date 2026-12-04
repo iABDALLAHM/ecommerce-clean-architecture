@@ -31,7 +31,7 @@ class _StarsRatingState extends State<StarsRating> {
             starValue <= rating ? Icons.star : Icons.star_outline,
             color: starValue <= rating
                 ? colorScheme.secondary
-                : colorScheme.surfaceBright,
+                : colorScheme.outline,
             size: 35,
           ),
         );

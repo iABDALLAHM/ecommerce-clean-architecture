@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/product_entity/product_entity.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/custom_fruit_item.dart';
@@ -11,7 +12,6 @@ class SearchSuccessWidget extends StatelessWidget {
   final List<ProductEntity> products;
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: kHorizontalPadding),
       child: Column(
@@ -21,7 +21,7 @@ class SearchSuccessWidget extends StatelessWidget {
           Text(
             LocaleKeys.search_searchResults.tr(context: context),
             style: AppStyles.textStyle13Regular.copyWith(
-              color: colorScheme.tertiaryContainer,
+              color: context.colors.textHint,
             ),
           ),
           const SizedBox(height: 16),

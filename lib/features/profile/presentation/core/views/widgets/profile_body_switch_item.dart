@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/widgets/custom_divider.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +19,6 @@ class ProfileBodySwitchItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
-
     return Column(
       children: [
         Row(
@@ -29,7 +28,7 @@ class ProfileBodySwitchItem extends StatelessWidget {
             Text(
               name,
               style: AppStyles.textStyle13SemiBold.copyWith(
-                color: colorScheme.tertiaryContainer,
+                color: context.colors.textHint,
               ),
             ),
             Spacer(),

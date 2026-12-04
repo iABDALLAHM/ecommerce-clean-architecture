@@ -36,7 +36,7 @@ class ReviewOrderViewBody extends StatelessWidget {
             Text(
               "${LocaleKeys.checkout_reviewOrderNumber.tr(context: context)}: ${orderEntity.orderNumber}",
               style: AppStyles.textStyle13Regular.copyWith(
-                color: colorScheme.tertiary,
+                color: colorScheme.outline,
               ),
             ),
             SizedBox(height: MediaQuery.sizeOf(context).height * .35),

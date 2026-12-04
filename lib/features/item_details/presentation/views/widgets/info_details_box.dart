@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,7 +22,7 @@ class InfoDetailsBox extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colorScheme.surface, width: 1),
+        border: Border.all(color: colorScheme.outlineVariant, width: 1),
       ),
       child: Row(
         children: [
@@ -34,13 +35,13 @@ class InfoDetailsBox extends StatelessWidget {
                     TextSpan(
                       text: titleDetails,
                       style: AppStyles.textStyle16Bold.copyWith(
-                        color: colorScheme.surfaceBright,
+                        color: context.colors.textHint,
                       ),
                     ),
                     TextSpan(
                       text: title,
                       style: AppStyles.textStyle16Bold.copyWith(
-                        color: colorScheme.primaryFixed,
+                        color: context.colors.primaryLight,
                       ),
                     ),
                   ],
@@ -50,7 +51,7 @@ class InfoDetailsBox extends StatelessWidget {
               Text(
                 subTitle,
                 style: AppStyles.textStyle13SemiBold.copyWith(
-                  color: colorScheme.surfaceBright,
+                  color: context.colors.textHint,
                 ),
               ),
               const SizedBox(width: 18),

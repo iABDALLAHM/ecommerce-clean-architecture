@@ -64,7 +64,7 @@ class ECommerceApp extends StatelessWidget {
                 debugShowCheckedModeBanner: false,
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,
-                themeMode: state.currentTheme,
+                themeMode: ThemeMode.light,
               );
             },
           );

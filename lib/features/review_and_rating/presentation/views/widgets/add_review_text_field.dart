@@ -82,12 +82,12 @@ class _AddReviewTextFieldState extends State<AddReviewTextField> {
           context: context,
         ),
         focusedBorder: buildOutlineInputBorder(
-          color: colorScheme.tertiaryFixed,
+          color: colorScheme.outlineVariant,
         ),
         enabledBorder: buildOutlineInputBorder(
-          color: colorScheme.tertiaryFixed,
+          color: colorScheme.outlineVariant,
         ),
-        border: buildOutlineInputBorder(color: colorScheme.tertiaryFixed),
+        border: buildOutlineInputBorder(color: colorScheme.outlineVariant),
       ),
     );
   }

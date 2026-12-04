@@ -27,9 +27,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
             isVisible = !isVisible;
             setState(() {});
           },
-          child: isVisible
-              ? Icon(Icons.visibility_off)
-              : Icon(Icons.remove_red_eye),
+          child: Icon(isVisible ? Icons.visibility_off : Icons.remove_red_eye),
         ),
         hintText: widget.hintText,
       ),

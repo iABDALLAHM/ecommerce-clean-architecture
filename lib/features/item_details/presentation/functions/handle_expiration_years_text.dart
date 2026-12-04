@@ -24,6 +24,8 @@ String handleExpirationYearsText({
         context: context,
       );
     default:
-      return "";
+      return LocaleKeys.itemDetails_itemDetailsExpireOneYear.tr(
+        context: context,
+      );
   }
 }

@@ -44,7 +44,7 @@ class CustomReviewerImage extends StatelessWidget {
             child: Text(
               "${reviewerRating.toDouble()}",
               style: AppStyles.textStyle11SemiBold.copyWith(
-                color: colorScheme.surface,
+                color: colorScheme.onSecondary,
               ),
             ),
           ),

@@ -16,7 +16,7 @@ class TrackOrderStatusList extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-      color: colorScheme.tertiaryFixedDim,
+      color: colorScheme.surfaceContainer,
       child: Column(
         children: [
           TrackOrderStatusItem(

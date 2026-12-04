@@ -1,4 +1,5 @@
 import 'package:ecommerce_clean_architecture/core/functions/get_specific_date.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +23,7 @@ class OrderStatusItem extends StatelessWidget {
 
     return Container(
       padding: EdgeInsetsDirectional.only(start: 9, end: 9),
-      color: colorScheme.tertiaryFixedDim,
+      color: colorScheme.surfaceContainerLowest,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -32,7 +33,7 @@ class OrderStatusItem extends StatelessWidget {
                 radius: 6,
                 backgroundColor: isDone
                     ? colorScheme.primary
-                    : colorScheme.tertiaryFixed,
+                    : colorScheme.outlineVariant,
               ),
               stepIndex == 5
                   ? SizedBox(width: 2, height: 30)
@@ -40,8 +41,8 @@ class OrderStatusItem extends StatelessWidget {
                       width: 2,
                       height: 30,
                       color: isDone
-                          ? colorScheme.primaryFixed
-                          : colorScheme.tertiaryFixed,
+                          ? context.colors.primaryLight
+                          : colorScheme.outlineVariant,
                     ),
             ],
           ),
@@ -49,9 +50,7 @@ class OrderStatusItem extends StatelessWidget {
           Text(
             title,
             style: AppStyles.textStyle13SemiBold.copyWith(
-              color: isDone
-                  ? colorScheme.onSurface
-                  : colorScheme.tertiaryContainer,
+              color: isDone ? colorScheme.onSurface : context.colors.textHint,
             ),
           ),
           Spacer(),
@@ -63,7 +62,7 @@ class OrderStatusItem extends StatelessWidget {
                     ? getSpecificDate(date: date!, context: context)
                     : "قيد الإنتظار",
                 style: AppStyles.textStyle13SemiBold.copyWith(
-                  color: colorScheme.tertiaryContainer,
+                  color: context.colors.textHint,
                 ),
               ),
             ],

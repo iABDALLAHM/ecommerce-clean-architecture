@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/widgets/custom_circular_progress_widget.dart';
 import 'package:ecommerce_clean_architecture/features/cart/presentation/cubits/cart_cubit/cart_cubit.dart';
@@ -35,7 +36,12 @@ class ProductInfo extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
-        Text(productName ?? "", style: AppStyles.textStyle13SemiBold),
+        Text(
+          productName ?? "",
+          style: AppStyles.textStyle16Bold.copyWith(
+            color: context.colorScheme.onSurface,
+          ),
+        ),
         const SizedBox(height: 4),
         Text.rich(
           TextSpan(
@@ -78,7 +84,7 @@ class ProductInfo extends StatelessWidget {
                         ? "(+30)"
                         : "(${state.productReviewWithUserEntity.length})",
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.surfaceBright,
+                      color: colorScheme.outline,
                     ),
                   ),
                   const SizedBox(width: 9),
@@ -157,7 +163,7 @@ class ProductInfo extends StatelessWidget {
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: AppStyles.textStyle13Regular.copyWith(
-            color: colorScheme.surfaceBright,
+            color: context.colors.textHint,
           ),
         ),
 

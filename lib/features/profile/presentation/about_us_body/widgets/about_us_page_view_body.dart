@@ -1,4 +1,5 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -18,14 +19,14 @@ class AboutUsPageViewBody extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 18, vertical: 18),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: colorScheme.surface,
+                color: colorScheme.surfaceContainerLowest,
               ),
               child: Column(
                 children: [
                   Text(
                     textAlign: TextAlign.start,
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.surfaceBright,
+                      color: context.colors.textHint,
                     ),
                     "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
                   ),
@@ -33,7 +34,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.start,
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.tertiary,
+                      color: colorScheme.onSurface,
                     ),
                     "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
                   ),
@@ -41,7 +42,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.start,
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.surfaceBright,
+                      color: context.colors.textHint,
                     ),
                     "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. ",
                   ),
@@ -49,7 +50,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.start,
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.tertiary,
+                      color: colorScheme.onSurface,
                     ),
                     "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
                   ),
@@ -57,7 +58,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.start,
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.tertiary,
+                      color: colorScheme.onSurface,
                     ),
                     "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
                   ),

@@ -16,7 +16,7 @@ class ReviewLineIndicator extends StatelessWidget {
           height: 8,
           width: width,
           decoration: BoxDecoration(
-            color: colorScheme.tertiaryFixed,
+            color: colorScheme.outlineVariant,
             borderRadius: BorderRadius.circular(2),
           ),
         ),

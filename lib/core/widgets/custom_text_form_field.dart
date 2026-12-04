@@ -16,6 +16,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      
       controller: controller,
       keyboardType: textInputType,
       onSaved: onSaved,
@@ -25,7 +26,7 @@ class CustomTextFormField extends StatelessWidget {
         }
         return null;
       },
-      decoration: InputDecoration(hintText: hintText),
+      decoration: InputDecoration(hintText: hintText,),
     );
   }
 }

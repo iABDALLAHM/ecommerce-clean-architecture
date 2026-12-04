@@ -29,7 +29,7 @@ class _MakeCardAsDefaultState extends State<MakeCardAsDefault> {
               borderRadius: BorderRadius.circular(8),
               border: isSelected
                   ? Border.all(color: Colors.transparent, width: 2)
-                  : Border.all(width: 2, color: colorScheme.tertiary),
+                  : Border.all(width: 2, color: colorScheme.outlineVariant),
             ),
             child: Padding(
               padding: const EdgeInsets.all(2),

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/is_english_letters.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/save_recent_search_cubit/save_recent_search_suggestions_cubit.dart';
@@ -24,11 +25,6 @@ class _CustomSearchTextFieldState extends State<CustomSearchTextField> {
     var colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-      decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(color: colorScheme.shadow, spreadRadius: 4, blurRadius: 10),
-        ],
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -47,7 +43,7 @@ class _CustomSearchTextFieldState extends State<CustomSearchTextField> {
               widget.searchController.text = value;
             },
             decoration: InputDecoration(
-              fillColor: colorScheme.onPrimary,
+              fillColor: context.colorScheme.surfaceContainer,
               filled: true,
               contentPadding: EdgeInsets.zero,
               enabledBorder: buildOutlineInputBorder(
@@ -59,7 +55,7 @@ class _CustomSearchTextFieldState extends State<CustomSearchTextField> {
               border: buildOutlineInputBorder(color: colorScheme.surface),
               hintText: LocaleKeys.home_searchingTextField.tr(context: context),
               hintStyle: AppStyles.textStyle13Regular.copyWith(
-                color: colorScheme.surfaceBright,
+                color: context.colors.textHint,
               ),
               prefixIcon: SvgPicture.asset(
                 fit: BoxFit.scaleDown,

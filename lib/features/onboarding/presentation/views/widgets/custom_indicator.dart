@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/onboarding/presentation/views/widgets/custom_dot.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,7 @@ class CustomIndicator extends StatelessWidget {
           child: CustomDot(
             color: currentPage == 1
                 ? colorScheme.primary
-                : colorScheme.primaryFixed,
+                : AppColors.light.primaryLight,
           ),
         ),
       ],

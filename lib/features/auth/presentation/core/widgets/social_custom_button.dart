@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,7 +23,12 @@ class SocialCustomButton extends StatelessWidget {
             SvgPicture.asset(icon),
             Spacer(),
             Spacer(),
-            Text(text, style: AppStyles.textStyle16SemiBold),
+            Text(
+              text,
+              style: AppStyles.textStyle16SemiBold.copyWith(
+                color: context.colorScheme.onSurface,
+              ),
+            ),
             Spacer(flex: 2),
           ],
         ),

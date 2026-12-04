@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/show_snack_bar.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/widgets/custom_button.dart';
 import 'package:ecommerce_clean_architecture/core/widgets/custom_progress_widget.dart';
@@ -49,7 +50,9 @@ class _ResetYourPasswordViewBodyState extends State<ResetYourPasswordViewBody> {
                       LocaleKeys
                           .auth_resetYourPassword_resetYourPasswordCondition
                           .tr(context: context),
-                      style: AppStyles.textStyle16SemiBold,
+                      style: AppStyles.textStyle16SemiBold.copyWith(
+                        color: context.colorScheme.onSurface,
+                      ),
                     ),
                     const SizedBox(height: 34),
                     CustomPasswordField(

@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +20,9 @@ class CheckOutStep extends StatelessWidget {
       children: [
         Container(
           decoration: ShapeDecoration(
-            color: isSelected ? colorScheme.primary : colorScheme.tertiaryFixed,
+            color: isSelected
+                ? colorScheme.primary
+                : colorScheme.surfaceContainer,
             shape: OvalBorder(),
           ),
           child: Padding(
@@ -42,9 +45,7 @@ class CheckOutStep extends StatelessWidget {
         Text(
           text,
           style: AppStyles.textStyle13Bold.copyWith(
-            color: isSelected
-                ? colorScheme.primary
-                : colorScheme.tertiaryContainer,
+            color: isSelected ? colorScheme.primary : context.colors.textHint,
           ),
         ),
       ],

@@ -1,7 +1,7 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/core/widgets/search_bar_trigger.dart';
-import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/home_body.dart';
+import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/home_body_multi_bloc_listener.dart';
 import 'package:ecommerce_clean_architecture/features/products/presentation/widgets/products_app_bar.dart';
 import 'package:ecommerce_clean_architecture/features/products/presentation/widgets/products_grid_view_bloc_builder.dart';
 import 'package:ecommerce_clean_architecture/features/products/presentation/widgets/products_header.dart';

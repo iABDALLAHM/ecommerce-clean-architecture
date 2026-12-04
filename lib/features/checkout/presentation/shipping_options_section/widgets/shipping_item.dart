@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -28,27 +29,27 @@ class ShippingItem extends StatelessWidget {
             ? Border.all(width: 1.2, color: colorScheme.primary)
             : null,
         borderRadius: BorderRadius.circular(4),
-        color: colorScheme.tertiaryFixedDim,
+        color: colorScheme.surfaceContainerLowest,
       ),
       child: ListTile(
         trailing: price == 0
             ? Text(
                 langCode == arabicLanguageCode ? "مجاني" : "Free",
                 style: AppStyles.textStyle13Bold.copyWith(
-                  color: colorScheme.primaryFixed,
+                  color: context.colors.primaryDark,
                 ),
               )
             : Text(
                 "$price ${langCode == arabicLanguageCode ? "جنيه" : "EGP"}",
                 style: AppStyles.textStyle13Bold.copyWith(
-                  color: colorScheme.primaryFixed,
+                  color: context.colors.primaryDark,
                 ),
               ),
         title: Text(title, style: AppStyles.textStyle13SemiBold),
         subtitle: Text(
           subTitle,
           style: AppStyles.textStyle13Regular.copyWith(
-            color: colorScheme.tertiaryContainer,
+            color: context.colors.textHint,
           ),
         ),
         leading: IconButton(
@@ -68,7 +69,7 @@ class ShippingItem extends StatelessWidget {
                 )
               : Icon(
                   Icons.circle_outlined,
-                  color: colorScheme.tertiaryContainer,
+                  color: colorScheme.outlineVariant,
                   size: 20,
                 ),
         ),

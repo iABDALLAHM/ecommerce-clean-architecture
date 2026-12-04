@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/cart/presentation/cubits/cart_cubit/cart_cubit.dart';
@@ -21,7 +22,12 @@ class CartItemActionButtons extends StatelessWidget {
           },
         ),
         const SizedBox(width: 16),
-        Text("${cartItemEntity.quantity}", style: AppStyles.textStyle16Bold),
+        Text(
+          "${cartItemEntity.quantity}",
+          style: AppStyles.textStyle16Bold.copyWith(
+            color: context.colorScheme.onSurface,
+          ),
+        ),
         const SizedBox(width: 16),
         DecrementButton(
           onPressed: () {

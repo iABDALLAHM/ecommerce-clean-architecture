@@ -1,4 +1,5 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/widgets/custom_divider.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +19,6 @@ class ProfileLanguageBodyItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
-
     return Column(
       children: [
         Row(
@@ -29,13 +28,15 @@ class ProfileLanguageBodyItem extends StatelessWidget {
             Text(
               name,
               style: AppStyles.textStyle13SemiBold.copyWith(
-                color: colorScheme.tertiaryContainer,
+                color: context.colors.textHint,
               ),
             ),
             Spacer(),
             Text(
               currentLang == arabicLanguageCode ? "العربية" : "English",
-              style: AppStyles.textStyle13Regular,
+              style: AppStyles.textStyle13Regular.copyWith(
+                color: context.colorScheme.onSurface,
+              ),
             ),
             const SizedBox(width: 8),
             GestureDetector(

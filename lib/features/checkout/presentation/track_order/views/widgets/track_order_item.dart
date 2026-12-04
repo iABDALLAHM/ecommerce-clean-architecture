@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/get_month.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/entities/order_entity/order_entity.dart';
@@ -19,7 +20,7 @@ class TrackOrderItem extends StatelessWidget {
     var colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.only(top: 19, bottom: 19, left: 15),
-      decoration: BoxDecoration(color: colorScheme.tertiaryFixedDim),
+      decoration: BoxDecoration(color: colorScheme.surfaceContainer),
       child: Row(
         children: [
           Container(
@@ -42,7 +43,7 @@ class TrackOrderItem extends StatelessWidget {
               Text(
                 "${LocaleKeys.checkout_trackOrderPageOrderedAt.tr(context: context)} ${orderEntity.date.day} ${languageCode == arabicLanguageCode ? getMonthInArabic(month: orderEntity.date.month) : getMonthInEnglish(month: orderEntity.date.month)} ,${orderEntity.date.year}",
                 style: AppStyles.textStyle11Regular.copyWith(
-                  color: colorScheme.tertiaryContainer,
+                  color: context.colors.textHint,
                 ),
               ),
               const SizedBox(height: 6),
@@ -55,7 +56,7 @@ class TrackOrderItem extends StatelessWidget {
                           text: LocaleKeys.checkout_trackOrderPageNumberOfItems
                               .tr(context: context),
                           style: AppStyles.textStyle13Regular.copyWith(
-                            color: colorScheme.tertiaryContainer,
+                            color: context.colors.textHint,
                           ),
                         ),
                         TextSpan(

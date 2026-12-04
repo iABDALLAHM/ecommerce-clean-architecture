@@ -1,5 +1,6 @@
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_state.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,27 +20,28 @@ class _CustomHomeProfileImageState extends State<CustomHomeProfileImage> {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
-    return CircleAvatar(
-      backgroundColor: colorScheme.primaryFixed,
-      radius: 24,
-      child: ClipOval(
-        child: BlocBuilder<GetUserDataCubit, GetUserDataState>(
-          builder: (context, state) {
-            if (state is SuccessGetUserDataState) {
-              return Image.network(
-                width: 40,
-                height: 40,
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: context.colors.primaryLight,
+      ),
+      child: BlocBuilder<GetUserDataCubit, GetUserDataState>(
+        builder: (context, state) {
+          if (state is SuccessGetUserDataState) {
+            return ClipOval(
+              child: Image.network(
                 fit: BoxFit.cover,
                 state.userEntity.userImage,
                 errorBuilder: (context, error, stackTrace) {
                   return Icon(Icons.person);
                 },
-              );
-            }
-            return SizedBox(width: 40, height: 40, child: Icon(Icons.person));
-          },
-        ),
+              ),
+            );
+          }
+          return SizedBox(width: 40, height: 40, child: Icon(Icons.person));
+        },
       ),
     );
   }

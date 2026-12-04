@@ -12,21 +12,8 @@ import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ProfileBodyEditImageBottomSheet extends StatefulWidget {
+class ProfileBodyEditImageBottomSheet extends StatelessWidget {
   const ProfileBodyEditImageBottomSheet({super.key});
-
-  @override
-  State<ProfileBodyEditImageBottomSheet> createState() =>
-      _ProfileBodyEditImageBottomSheetState();
-}
-
-class _ProfileBodyEditImageBottomSheetState
-    extends State<ProfileBodyEditImageBottomSheet> {
-  @override
-  void initState() {
-    context.read<GetUserDataCubit>().getUserData();
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {

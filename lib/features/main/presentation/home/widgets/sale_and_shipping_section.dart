@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/banner_button.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -9,7 +10,6 @@ class SaleAndShippingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -17,7 +17,7 @@ class SaleAndShippingSection extends StatelessWidget {
         Text(
           LocaleKeys.home_eidOffers.tr(context: context),
           style: AppStyles.textStyle13Regular.copyWith(
-            color: colorScheme.surface,
+            color: context.colorScheme.onPrimary,
           ),
         ),
         const SizedBox(height: 8),
@@ -27,7 +27,9 @@ class SaleAndShippingSection extends StatelessWidget {
             context: context,
             namedArgs: {"percentage": "35"},
           ),
-          style: AppStyles.textStyle19Bold.copyWith(color: colorScheme.surface),
+          style: AppStyles.textStyle19Bold.copyWith(
+            color: context.colorScheme.onPrimary,
+          ),
         ),
         const SizedBox(height: 25),
         BannerButton(),

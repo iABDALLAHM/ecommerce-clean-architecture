@@ -10,10 +10,8 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     var currentLanguage = context.locale.languageCode;
 
-    var colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(color: colorScheme.tertiaryFixedDim),
       child: SingleChildScrollView(
         child: Column(
           children: [

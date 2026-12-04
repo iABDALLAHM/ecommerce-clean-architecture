@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -10,7 +11,6 @@ class HomeBodyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -25,7 +25,7 @@ class HomeBodyHeader extends StatelessWidget {
           child: Text(
             LocaleKeys.home_more.tr(context: context),
             style: AppStyles.textStyle13Regular.copyWith(
-              color: colorScheme.tertiaryContainer,
+              color: context.colors.textHint,
             ),
           ),
         ),

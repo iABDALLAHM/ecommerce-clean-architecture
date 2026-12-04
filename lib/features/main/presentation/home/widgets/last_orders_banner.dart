@@ -17,8 +17,6 @@ class LastOrdersBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var languageCode = context.locale.languageCode;
-    var colorScheme = Theme.of(context).colorScheme;
-
     return Container(
       padding: EdgeInsets.all(15),
       decoration: ShapeDecoration(

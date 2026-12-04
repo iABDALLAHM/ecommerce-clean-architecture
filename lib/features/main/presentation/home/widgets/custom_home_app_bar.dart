@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_state.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/custom_home_profile_image.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/notification/widgets/custom_notification_icon.dart';
@@ -24,7 +25,6 @@ class _CustomHomeAppBarState extends State<CustomHomeAppBar> {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         CustomHomeProfileImage(),
@@ -35,7 +35,7 @@ class _CustomHomeAppBarState extends State<CustomHomeAppBar> {
             Text(
               "${LocaleKeys.home_goodMorning.tr(context: context)} !..",
               style: AppStyles.textStyle16Regular.copyWith(
-                color: colorScheme.tertiaryContainer,
+                color: context.colors.textHint,
               ),
             ),
             const SizedBox(height: 2),
@@ -44,12 +44,16 @@ class _CustomHomeAppBarState extends State<CustomHomeAppBar> {
                 if (state is SuccessGetUserDataState) {
                   return Text(
                     state.userEntity.name,
-                    style: AppStyles.textStyle16Bold,
+                    style: AppStyles.textStyle16Bold.copyWith(
+                      color: context.colorScheme.onSurface,
+                    ),
                   );
                 }
                 return Text(
                   LocaleKeys.home_messages_loadingYourName.tr(context: context),
-                  style: AppStyles.textStyle16Bold,
+                  style: AppStyles.textStyle16Bold.copyWith(
+                    color: context.colorScheme.onSurface,
+                  ),
                 );
               },
             ),

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_state.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/core/cubits/get_image_cubit/get_image_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/core/cubits/update_user_image_cubit/update_user_image_cubit.dart';
@@ -27,7 +28,6 @@ class _ProfileInformationSectionState extends State<ProfileInformationSection> {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         GestureDetector(
@@ -55,12 +55,17 @@ class _ProfileInformationSectionState extends State<ProfileInformationSection> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(state.userEntity.name, style: AppStyles.textStyle13Bold),
+                  Text(
+                    state.userEntity.name,
+                    style: AppStyles.textStyle13Bold.copyWith(
+                      color: context.colorScheme.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     state.userEntity.email,
                     style: AppStyles.textStyle13Bold.copyWith(
-                      color: colorScheme.tertiaryContainer,
+                      color: context.colors.textHint,
                     ),
                   ),
                 ],
@@ -80,9 +85,7 @@ class _ProfileInformationSectionState extends State<ProfileInformationSection> {
                   LocaleKeys.profile_messages_loadingYourEmailState.tr(
                     context: context,
                   ),
-                  style: AppStyles.textStyle13Bold.copyWith(
-                    color: colorScheme.surfaceBright,
-                  ),
+                  style: AppStyles.textStyle13Bold.copyWith(),
                 ),
               ],
             );

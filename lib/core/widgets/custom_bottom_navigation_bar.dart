@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/bottom_navigation_bar_entitiy/bottom_navigation_bar_entity.dart';
@@ -39,8 +40,6 @@ class CustomBottomNavigationBar extends StatelessWidget {
       ),
     ];
     final currentRoute = GoRouterState.of(context).uri.toString();
-    var colorScheme = Theme.of(context);
-
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 27),
       decoration: BoxDecoration(
@@ -52,7 +51,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
             spreadRadius: 5,
           ),
         ],
-        color: colorScheme.scaffoldBackgroundColor,
+        color: context.colorScheme.surface,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),

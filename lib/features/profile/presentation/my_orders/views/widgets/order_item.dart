@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
@@ -35,7 +36,9 @@ class _OrderItemState extends State<OrderItem> {
           IntrinsicHeight(
             child: Container(
               padding: EdgeInsets.only(top: 19, bottom: 19, left: 15),
-              decoration: BoxDecoration(color: colorScheme.tertiaryFixedDim),
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainerLowest,
+              ),
               child: Row(
                 children: [
                   OrderItemIcon(),
@@ -53,7 +56,7 @@ class _OrderItemState extends State<OrderItem> {
                           quarterTurns: isActive ? 3 : 1,
                           child: Icon(
                             Icons.arrow_back_ios_new,
-                            color: Color(0xff292D32),
+                            color: colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -69,8 +72,8 @@ class _OrderItemState extends State<OrderItem> {
               ? Column(
                   children: [
                     Container(
-                      color: colorScheme.tertiaryFixedDim,
-                      child: Divider(color: colorScheme.surface),
+                      color: colorScheme.surfaceContainerLowest,
+                      child: Divider(color: context.colorScheme.outlineVariant),
                     ),
                     OrderStatusItem(
                       stepIndex: 1,
@@ -117,105 +120,111 @@ class _OrderItemState extends State<OrderItem> {
               : Container(color: colorScheme.surface),
 
           isActive
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(
-                      LocaleKeys.orders_purchasedItems.tr(context: context),
-                      style: AppStyles.textStyle16Regular,
-                    ),
-                    const SizedBox(height: 10),
-                    Column(
-                      children: List.generate(
-                        widget.myOrderEntity.cartEntity.items.length,
-                        (index) {
-                          var productEntity = widget
-                              .myOrderEntity
-                              .cartEntity
-                              .items[index]
-                              .productEntity;
-
-                          return Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: Row(
-                                  children: [
-                                    const SizedBox(width: 10),
-                                    Text(
-                                      style: AppStyles.textStyle13Bold.copyWith(
-                                        color: colorScheme.primary,
-                                      ),
-                                      languageCode == arabicLanguageCode
-                                          ? productEntity
-                                                    .productName[productArabicName] ??
-                                                ""
-                                          : productEntity
-                                                    .productName[productEnglishName] ??
-                                                "",
-                                    ),
-                                    const SizedBox(width: 20),
-                                    CircleAvatar(
-                                      radius: 20,
-                                      child: Image.network(
-                                        productEntity.productImageUrl,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              myOrderEntity.orderStatusEntity.orderDelivered ==
-                                      true
-                                  ? Expanded(
-                                      child: TextButton(
-                                        style: TextButton.styleFrom(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              5,
-                                            ),
-                                          ),
-
-                                          backgroundColor:
-                                              colorScheme.secondaryContainer,
-                                        ),
-                                        onPressed: () {
-                                          Map<String, dynamic> data = {
-                                            'productEntity': productEntity,
-                                            'AddReviewsCubit': context
-                                                .read<AddReviewCubit>(),
-                                            'GetReviewsCubit': context
-                                                .read<GetReviewsCubit>(),
-                                            "canReview": true,
-                                          };
-                                          context.push(
-                                            AppRoutes.reviewAndRating,
-                                            extra: data,
-                                          );
-                                        },
-                                        child: Row(
-                                          children: [
-                                            Icon(Icons.edit_note_rounded),
-                                            const SizedBox(width: 20),
-                                            Text(
-                                              LocaleKeys.orders_leaveAReview.tr(
-                                                context: context,
-                                              ),
-                                              style: AppStyles.textStyle13Bold
-                                                  .copyWith(),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    )
-                                  : SizedBox(),
-                            ],
-                          );
-                        },
+              ? Container(
+                  color: colorScheme.surfaceContainerLowest,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 20),
+                      Text(
+                        LocaleKeys.orders_purchasedItems.tr(context: context),
+                        style: AppStyles.textStyle16Regular.copyWith(
+                          color: colorScheme.onSurface,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      Column(
+                        children: List.generate(
+                          widget.myOrderEntity.cartEntity.items.length,
+                          (index) {
+                            var productEntity = widget
+                                .myOrderEntity
+                                .cartEntity
+                                .items[index]
+                                .productEntity;
+
+                            return Row(
+                              children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: Row(
+                                    children: [
+                                      const SizedBox(width: 10),
+                                      Text(
+                                        style: AppStyles.textStyle13Bold
+                                            .copyWith(
+                                              color: colorScheme.primary,
+                                            ),
+                                        languageCode == arabicLanguageCode
+                                            ? productEntity
+                                                      .productName[productArabicName] ??
+                                                  ""
+                                            : productEntity
+                                                      .productName[productEnglishName] ??
+                                                  "",
+                                      ),
+                                      const SizedBox(width: 20),
+                                      CircleAvatar(
+                                        radius: 20,
+                                        child: Image.network(
+                                          productEntity.productImageUrl,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                myOrderEntity
+                                            .orderStatusEntity
+                                            .orderDelivered ==
+                                        true
+                                    ? Expanded(
+                                        child: TextButton(
+                                          style: TextButton.styleFrom(
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                            ),
+
+                                            backgroundColor:
+                                                colorScheme.secondaryContainer,
+                                          ),
+                                          onPressed: () {
+                                            Map<String, dynamic> data = {
+                                              'productEntity': productEntity,
+                                              'AddReviewsCubit': context
+                                                  .read<AddReviewCubit>(),
+                                              'GetReviewsCubit': context
+                                                  .read<GetReviewsCubit>(),
+                                              "canReview": true,
+                                            };
+                                            context.push(
+                                              AppRoutes.reviewAndRating,
+                                              extra: data,
+                                            );
+                                          },
+                                          child: Row(
+                                            children: [
+                                              Icon(Icons.edit_note_rounded),
+                                              const SizedBox(width: 20),
+                                              Text(
+                                                LocaleKeys.orders_leaveAReview
+                                                    .tr(context: context),
+                                                style: AppStyles.textStyle13Bold
+                                                    .copyWith(),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox(),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 )
               : SizedBox(),
         ],

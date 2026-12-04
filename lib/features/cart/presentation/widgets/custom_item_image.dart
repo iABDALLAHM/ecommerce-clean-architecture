@@ -9,7 +9,7 @@ class CustomItemImage extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: 26, horizontal: 10),
-      decoration: BoxDecoration(color: colorScheme.surface),
+      decoration: BoxDecoration(color: colorScheme.surfaceContainerLowest),
       child: Center(child: Image.network(imageUrl, width: 53, height: 40)),
     );
   }

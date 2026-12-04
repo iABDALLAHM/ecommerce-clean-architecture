@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/onboarding/presentation/cubits/onboarding_cubit/onboarding_cubit.dart';
@@ -63,7 +64,7 @@ class OnBoardingPageViewItem extends StatelessWidget {
                         child: Text(
                           LocaleKeys.onboarding_skipNow.tr(context: context),
                           style: AppStyles.textStyle13Regular.copyWith(
-                            color: colorScheme.tertiaryContainer,
+                            color: AppColors.light.textHint,
                           ),
                         ),
                       ),
@@ -79,7 +80,9 @@ class OnBoardingPageViewItem extends StatelessWidget {
         const SizedBox(height: 24),
         Text(
           subTitle,
-          style: AppStyles.textStyle13SemiBold,
+          style: AppStyles.textStyle13SemiBold.copyWith(
+            color: colorScheme.outline,
+          ),
           textAlign: TextAlign.center,
         ),
       ],

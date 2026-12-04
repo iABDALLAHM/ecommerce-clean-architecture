@@ -18,9 +18,10 @@ class MarkAsFavoriteProductWidget extends StatelessWidget {
       onTap: () => context.read<AddFavoriteProductCubit>().toggleFavorite(
         product: productEntity,
       ),
-      child: isFavorited
-          ? Icon(Icons.favorite, color: colorScheme.primary)
-          : Icon(Icons.favorite_outline),
+      child: Icon(
+        isFavorited ? Icons.favorite : Icons.favorite_outline,
+        color: isFavorited ? colorScheme.primary : null,
+      ),
     );
   }
 }

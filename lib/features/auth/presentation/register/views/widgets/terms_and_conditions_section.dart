@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/auth/presentation/register/views/widgets/custom_terms_and_conditions_button.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -10,11 +11,10 @@ class TermsAndConditionsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16),
+          padding: EdgeInsetsGeometry.directional(end: 16),
           child: CustomTermsAndConditionsButton(
             onChange: (value) {
               onChange(value);
@@ -32,7 +32,7 @@ class TermsAndConditionsSection extends StatelessWidget {
                       ) +
                       " ",
                   style: AppStyles.textStyle13SemiBold.copyWith(
-                    color: colorScheme.tertiaryContainer,
+                    color: context.colors.textHint,
                   ),
                 ),
                 TextSpan(
@@ -40,7 +40,7 @@ class TermsAndConditionsSection extends StatelessWidget {
                     context: context,
                   ),
                   style: AppStyles.textStyle13SemiBold.copyWith(
-                    color: colorScheme.primaryFixed,
+                    color: context.colors.primaryDark,
                   ),
                 ),
               ],

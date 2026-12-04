@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -25,7 +26,7 @@ class OrderSummary extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: 15, horizontal: 2),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
-            color: colorScheme.tertiaryFixedDim,
+            color: colorScheme.surfaceContainerLowest,
           ),
           child: Column(
             children: [
@@ -39,7 +40,7 @@ class OrderSummary extends StatelessWidget {
                         context: context,
                       ),
                       style: AppStyles.textStyle13Regular.copyWith(
-                        color: colorScheme.tertiary,
+                        color: colorScheme.outline,
                       ),
                     ),
 
@@ -58,12 +59,14 @@ class OrderSummary extends StatelessWidget {
                     LocaleKeys.checkout_orderSummarySectionDelivery.tr(
                       context: context,
                     ),
-                    style: AppStyles.textStyle13Regular,
+                    style: AppStyles.textStyle13Regular.copyWith(
+                      color: context.colorScheme.outline,
+                    ),
                   ),
                   Text(
                     payWithCash == true ? "40 جنية" : "0 جنية",
                     style: AppStyles.textStyle13SemiBold.copyWith(
-                      color: colorScheme.tertiary,
+                      color: colorScheme.outline,
                     ),
                   ),
                 ],

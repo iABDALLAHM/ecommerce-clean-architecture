@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,9 +11,11 @@ AppBar buildProfileAppBar(
   var appBarTheme = Theme.of(context).appBarTheme;
 
   return AppBar(
-    title: Text(title, style: TextStyle(color: colorScheme.onSurface)),
+    title: Text(
+      title,
+      style: AppStyles.textStyle19Bold.copyWith(color: colorScheme.onSurface),
+    ),
     centerTitle: true,
-
     leading: CircleAvatar(
       backgroundColor: appBarTheme.backgroundColor,
       radius: 21,

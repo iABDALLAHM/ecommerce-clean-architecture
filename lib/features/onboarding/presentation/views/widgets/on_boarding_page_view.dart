@@ -30,7 +30,9 @@ class _OnBoardingPageViewState extends State<OnBoardingPageView> {
               children: [
                 TextSpan(
                   text: LocaleKeys.onboarding_hello.tr(context: context),
-                  style: AppStyles.textStyle23Bold,
+                  style: AppStyles.textStyle23Bold.copyWith(
+                    color: colorScheme.onSurface,
+                  ),
                 ),
                 TextSpan(
                   text: "Fruit",
@@ -55,7 +57,9 @@ class _OnBoardingPageViewState extends State<OnBoardingPageView> {
           onBoardingLogo: Assets.imagesSecondSplashViewLogo,
           widget: Text(
             LocaleKeys.onboarding_shopping.tr(context: context),
-            style: AppStyles.textStyle23Bold,
+            style: AppStyles.textStyle23Bold.copyWith(
+              color: colorScheme.onSurface,
+            ),
           ),
           subTitle: LocaleKeys.onboarding_description2.tr(context: context),
         ),

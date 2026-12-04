@@ -1,5 +1,6 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/is_english_letters.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/save_recent_search_cubit/save_recent_search_suggestions_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/search_cubit/search_cubit.dart';
@@ -34,7 +35,10 @@ class RecentSearchSuggestWidget extends StatelessWidget {
         children: [
           SvgPicture.asset(Assets.imagesClockTime),
           const SizedBox(width: 10),
-          Text(lastSearch),
+          Text(
+            lastSearch,
+            style: TextStyle(color: context.colorScheme.onSurface),
+          ),
           Spacer(),
           IconButton(
             onPressed: () {
@@ -42,7 +46,7 @@ class RecentSearchSuggestWidget extends StatelessWidget {
                   .read<SaveRecentSearchSuggestionsCubit>()
                   .deleteCurrentSuggestion(currentSuggestion: lastSearch);
             },
-            icon: Icon(Icons.close, color: colorScheme.onSecondary),
+            icon: Icon(Icons.close, color: colorScheme.onSurface),
           ),
         ],
       ),

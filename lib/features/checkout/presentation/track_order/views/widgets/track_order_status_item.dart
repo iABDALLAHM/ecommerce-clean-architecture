@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/functions/get_specific_date.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
@@ -26,61 +27,67 @@ class TrackOrderStatusItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var colorScheme = Theme.of(context).colorScheme;
 
-    return Column(
-      children: [
-        Row(
-          children: [
-            Container(
-              child: stepStatus == true
-                  ? SvgPicture.asset(stepImageOn)
-                  : SvgPicture.asset(stepImageOff),
-            ),
-            const SizedBox(width: 24),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(stepTitle, style: AppStyles.textStyle13Bold),
-                stepStatus == false
-                    ? Text(
-                        LocaleKeys.orderStatus_pending.tr(context: context),
-                        style: AppStyles.textStyle13SemiBold.copyWith(
-                          color: colorScheme.tertiaryContainer,
+    return Container(
+      color: colorScheme.surfaceContainer,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                child: stepStatus == true
+                    ? SvgPicture.asset(stepImageOn)
+                    : SvgPicture.asset(stepImageOff),
+              ),
+              const SizedBox(width: 24),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(stepTitle, style: AppStyles.textStyle13Bold),
+                  stepStatus == false
+                      ? Text(
+                          LocaleKeys.orderStatus_pending.tr(context: context),
+                          style: AppStyles.textStyle13SemiBold.copyWith(
+                            color: context.colors.textHint,
+                          ),
+                        )
+                      : Text(
+                          stepDate != null
+                              ? getSpecificDate(
+                                  date: stepDate!,
+                                  context: context,
+                                )
+                              : "قيد الإنتظار",
+                          style: AppStyles.textStyle13SemiBold.copyWith(
+                            color: context.colorScheme.primary,
+                          ),
                         ),
-                      )
-                    : Text(
-                        stepDate != null
-                            ? getSpecificDate(date: stepDate!, context: context)
-                            : "قيد الإنتظار",
-                        style: AppStyles.textStyle13SemiBold.copyWith(
-                          color: colorScheme.tertiaryContainer,
-                        ),
-                      ),
-              ],
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            SizedBox(width: 30),
-            stepNum == 5
-                ? SizedBox()
-                : Container(
-                    width: 2,
-                    height: 30,
-                    color: colorScheme.tertiaryFixed,
-                  ),
-            stepNum == 5
-                ? SizedBox()
-                : Expanded(
-                    child: Divider(
-                      endIndent: 30,
-                      indent: 30,
-                      color: colorScheme.tertiaryFixed,
+                ],
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              SizedBox(width: 30),
+              stepNum == 5
+                  ? SizedBox()
+                  : Container(
+                      width: 2,
+                      height: 30,
+                      color: context.colorScheme.outlineVariant,
                     ),
-                  ),
-          ],
-        ),
-      ],
+              stepNum == 5
+                  ? SizedBox()
+                  : Expanded(
+                      child: Divider(
+                        endIndent: 30,
+                        indent: 30,
+                        color: context.colorScheme.outlineVariant,
+                      ),
+                    ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/cart/presentation/cubits/cart_cubit/cart_cubit.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -10,11 +11,9 @@ class CartHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
-
     var cartItemsLenght = context.watch<CartCubit>().cartEntity.items.length;
     return Container(
-      color: colorScheme.primaryContainer,
+      color: context.colors.primaryContainerLight,
       padding: EdgeInsets.symmetric(vertical: 10),
       child: Center(
         child: cartItemsLenght == 0
@@ -23,7 +22,7 @@ class CartHeader extends StatelessWidget {
                   context: context,
                 ),
                 style: AppStyles.textStyle13Regular.copyWith(
-                  color: colorScheme.primary,
+                  color: context.colorScheme.onPrimaryContainer,
                 ),
               )
             : Text(
@@ -31,7 +30,7 @@ class CartHeader extends StatelessWidget {
                   context: context,
                 ),
                 style: AppStyles.textStyle13Regular.copyWith(
-                  color: colorScheme.primary,
+                  color: context.colorScheme.onPrimaryContainer,
                 ),
               ),
       ),

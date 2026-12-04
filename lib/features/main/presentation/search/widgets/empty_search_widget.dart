@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -23,7 +24,7 @@ class EmptySearchWidget extends StatelessWidget {
               color: colorScheme.onPrimary,
               boxShadow: [
                 BoxShadow(
-                  color: colorScheme.shadow,
+                  color: context.colorScheme.outlineVariant,
                   offset: Offset(0, 3),
                   spreadRadius: 0,
                   blurRadius: 5,
@@ -33,7 +34,7 @@ class EmptySearchWidget extends StatelessWidget {
             child: Text(
               LocaleKeys.search_noSearchResults.tr(context: context),
               style: AppStyles.textStyle13Regular.copyWith(
-                color: colorScheme.tertiaryContainer,
+                color: context.colors.textHint,
               ),
             ),
           ),
@@ -46,13 +47,13 @@ class EmptySearchWidget extends StatelessWidget {
           Text(
             LocaleKeys.search_search.tr(context: context),
             style: AppStyles.textStyle16Bold.copyWith(
-              color: colorScheme.tertiary,
+              color: colorScheme.onSurface,
             ),
           ),
           Text(
             LocaleKeys.search_emptySearchResult.tr(context: context),
             style: AppStyles.textStyle13Regular.copyWith(
-              color: colorScheme.tertiaryContainer,
+              color: context.colors.textHint,
             ),
           ),
         ],

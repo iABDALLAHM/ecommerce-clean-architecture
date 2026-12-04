@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/features/main/main.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,6 @@ class CustomNotificationIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: () {
         context.go("${AppRoutes.home}${AppRoutes.notifications}");
@@ -19,12 +19,12 @@ class CustomNotificationIcon extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(9),
             decoration: ShapeDecoration(
-              color: colorScheme.primaryContainer,
+              color: context.colorScheme.primaryContainer,
               shape: OvalBorder(),
             ),
             child: Icon(
               Icons.notifications_outlined,
-              color: colorScheme.primary,
+              color: context.colorScheme.onPrimaryContainer,
             ),
           ),
           BlocBuilder<GetNotificationsCubit, GetNotificationsStates>(
@@ -33,7 +33,11 @@ class CustomNotificationIcon extends StatelessWidget {
                 return Positioned(
                   top: 5,
                   right: 16,
-                  child: Icon(Icons.circle, size: 10, color: colorScheme.error),
+                  child: Icon(
+                    Icons.circle,
+                    size: 10,
+                    color: context.colorScheme.error,
+                  ),
                 );
               }
               return Container();

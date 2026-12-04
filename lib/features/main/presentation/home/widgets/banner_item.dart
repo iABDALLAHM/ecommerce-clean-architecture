@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/featured_product_entity/featured_product_entity.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/widgets/sale_and_shipping_section.dart';
 import 'package:flutter/material.dart';
@@ -9,12 +10,10 @@ class BannerItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
-    var colorScheme = Theme.of(context).colorScheme;
-    var scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
 
     return Container(
       decoration: BoxDecoration(
-        color: scaffoldBackgroundColor,
+        color: context.colorScheme.surface,
         borderRadius: BorderRadius.circular(15),
       ),
       width: width * .911,
@@ -28,7 +27,7 @@ class BannerItem extends StatelessWidget {
               height: height,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
-                color: colorScheme.primaryFixed,
+                color: context.colors.primaryLight,
               ),
               child: SaleAndShippingSection(),
             ),

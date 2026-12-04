@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
@@ -202,6 +203,9 @@ class _PaymentSectionState extends State<PaymentSection> {
                       languageCode == arabicLanguageCode
                           ? "وسيلة الدفع كاش"
                           : "Your Payment Method Is Cash",
+                      style: AppStyles.textStyle13Bold.copyWith(
+                        color: context.colors.textHint,
+                      ),
                     ),
                   ),
           ],

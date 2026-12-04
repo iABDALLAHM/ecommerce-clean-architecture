@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,9 @@ class BestSellingHeader extends StatelessWidget {
       children: [
         Text(
           LocaleKeys.home_bestSellerHomeHeader.tr(context: context),
-          style: AppStyles.textStyle16Bold,
+          style: AppStyles.textStyle16Bold.copyWith(
+            color: context.colorScheme.onSurface,
+          ),
         ),
       ],
     );

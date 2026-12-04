@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/main/main.dart';
@@ -23,7 +24,9 @@ class ProductsHeader extends StatelessWidget {
             if (state is SuccessProductsState) {
               return Text(
                 "${state.products.length} ${LocaleKeys.home_results.tr(context: context)}",
-                style: AppStyles.textStyle16Bold,
+                style: AppStyles.textStyle16Bold.copyWith(
+                  color: context.colorScheme.onSurface,
+                ),
               );
             } else if (state is LoadingProductsState) {
               return Text(
@@ -53,10 +56,7 @@ class ProductsHeader extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 5, horizontal: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(
-                width: 1,
-                color: colorScheme.tertiaryContainer,
-              ),
+              border: Border.all(width: 1, color: colorScheme.outlineVariant),
             ),
             child: SvgPicture.asset(Assets.imagesArrowSwapHorizontal),
           ),

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/product_entity/product_entity.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
@@ -16,7 +17,6 @@ class CustomFruitItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     var currentLanguage = context.locale.languageCode;
 
     String? productName = currentLanguage == arabicLanguageCode
@@ -40,7 +40,7 @@ class CustomFruitItem extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
-          color: colorScheme.surface,
+          color: context.colorScheme.surfaceContainerLowest,
         ),
         child: Stack(
           children: [
@@ -75,14 +75,14 @@ class CustomFruitItem extends StatelessWidget {
                                 text:
                                     "${productEntity.productPrice} ${LocaleKeys.home_egyptianPound.tr(context: context)}",
                                 style: AppStyles.textStyle13Bold.copyWith(
-                                  color: colorScheme.secondary,
+                                  color: context.colorScheme.secondary,
                                 ),
                               ),
                               TextSpan(
                                 text:
                                     " / ${LocaleKeys.home_amount.tr(context: context)}",
                                 style: AppStyles.textStyle13Bold.copyWith(
-                                  color: colorScheme.secondaryContainer,
+                                  color: context.colorScheme.secondaryContainer,
                                 ),
                               ),
                             ],
@@ -100,12 +100,12 @@ class CustomFruitItem extends StatelessWidget {
                       child: Container(
                         padding: EdgeInsets.all(8),
                         decoration: ShapeDecoration(
-                          color: colorScheme.primary,
+                          color: context.colorScheme.primary,
                           shape: OvalBorder(),
                         ),
                         child: Icon(
                           Icons.add,
-                          color: colorScheme.onPrimary,
+                          color: context.colorScheme.onPrimary,
                           size: 28,
                         ),
                       ),

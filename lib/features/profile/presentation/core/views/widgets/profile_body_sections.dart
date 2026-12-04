@@ -33,7 +33,9 @@ class _ProfileBodySectionsState extends State<ProfileBodySections> {
         const SizedBox(height: 16),
         Text(
           LocaleKeys.profile_profilePageHeader.tr(context: context),
-          style: AppStyles.textStyle13SemiBold,
+          style: AppStyles.textStyle13SemiBold.copyWith(
+            color: colorScheme.onSurface,
+          ),
         ),
         const SizedBox(height: 16),
         ProfileBodyItem(

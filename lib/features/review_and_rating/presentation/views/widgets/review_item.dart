@@ -1,3 +1,4 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/review_and_rating/domain/entities/entities/product_review_with_user/product_review_with_user_entity.dart';
 import 'package:ecommerce_clean_architecture/features/review_and_rating/presentation/views/widgets/custom_reviewer_image.dart';
@@ -33,7 +34,7 @@ class ReviewItem extends StatelessWidget {
                   Text(
                     "${_productReviewWithUserEntity.productReviewEntity.reviewDate.day}/${_productReviewWithUserEntity.productReviewEntity.reviewDate.month}/${_productReviewWithUserEntity.productReviewEntity.reviewDate.year}",
                     style: AppStyles.textStyle13Regular.copyWith(
-                      color: colorScheme.tertiaryContainer,
+                      color: context.colors.textHint,
                     ),
                   ),
                 ],
@@ -54,7 +55,7 @@ class ReviewItem extends StatelessWidget {
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: AppStyles.textStyle13Regular.copyWith(
-              color: colorScheme.tertiaryContainer,
+              color: colorScheme.onSurface,
             ),
           ),
         ],

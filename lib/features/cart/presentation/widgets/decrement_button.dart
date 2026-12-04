@@ -12,10 +12,10 @@ class DecrementButton extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(6),
         decoration: ShapeDecoration(
-          color: colorScheme.outlineVariant,
+          color: colorScheme.surfaceContainerLowest,
           shape: OvalBorder(),
         ),
-        child: Icon(Icons.remove, color: colorScheme.tertiary),
+        child: Icon(Icons.remove, color: colorScheme.outline),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/save_recent_search_cubit/save_recent_search_suggestions_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/save_recent_search_cubit/save_recent_search_suggestions_state.dart';
@@ -24,7 +25,6 @@ class _RecentSearchWidgetState extends State<RecentSearchWidget> {
 
   @override
   Widget build(BuildContext context) {
-    var colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
       child: Column(
@@ -37,7 +37,9 @@ class _RecentSearchWidgetState extends State<RecentSearchWidget> {
             children: [
               Text(
                 LocaleKeys.search_recentSearchResult.tr(context: context),
-                style: AppStyles.textStyle13SemiBold,
+                style: AppStyles.textStyle13SemiBold.copyWith(
+                  color: context.colorScheme.onSurface,
+                ),
               ),
               TextButton(
                 onPressed: () {
@@ -48,7 +50,7 @@ class _RecentSearchWidgetState extends State<RecentSearchWidget> {
                 child: Text(
                   LocaleKeys.search_deleteAll.tr(context: context),
                   style: AppStyles.textStyle13SemiBold.copyWith(
-                    color: colorScheme.tertiaryContainer,
+                    color: context.colors.textHint,
                   ),
                 ),
               ),

@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/show_snack_bar.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/cart/presentation/cubits/cart_cubit/cart_cubit.dart';
@@ -68,7 +69,12 @@ class CartItem extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(productName ?? "", style: AppStyles.textStyle13Bold),
+                  Text(
+                    productName ?? "",
+                    style: AppStyles.textStyle13Bold.copyWith(
+                      color: context.colorScheme.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     "${cartItemEntity.quantity} ${LocaleKeys.cart_cartAmount.tr(context: context)}",
@@ -93,13 +99,13 @@ class CartItem extends StatelessWidget {
                     },
                     child: Icon(
                       Icons.delete_outline,
-                      color: colorScheme.tertiaryContainer,
+                      color: context.colors.textHint,
                     ),
                   ),
                   Text(
                     "${cartItemEntity.calculateTotalPrice()} ${LocaleKeys.cart_cartCurrency.tr(context: context)}",
                     style: AppStyles.textStyle16Bold.copyWith(
-                      color: colorScheme.secondary,
+                      color: colorScheme.secondaryContainer,
                     ),
                   ),
                 ],
