@@ -46,20 +46,31 @@ class LoginCubit extends Cubit<LoginStates> {
         emit(FailureLoginWithGoogleState(errorMessage: failure.message));
       },
       (userEntity) async {
-        var result = await userRepo.addUserData(userEntity: userEntity);
-
-        result.fold(
-          (failure) {
-            emit(FailureLoginWithGoogleState(errorMessage: failure.message));
-          },
-          (result) async {
-            await _secureStorageRepository.saveData(
-              key: keyUserId,
-              value: userEntity.uId,
-            );
-            emit(SuccessLoginWithGoogleState());
-          },
+        var isUserExists = await userRepo.checkIfUserExists(
+          uId: userEntity.uId,
         );
+
+        if (!isUserExists) {
+          var result = await userRepo.addUserData(userEntity: userEntity);
+          result.fold(
+            (failure) {
+              emit(FailureLoginWithGoogleState(errorMessage: failure.message));
+            },
+            (result) async {
+              await _secureStorageRepository.saveData(
+                key: keyUserId,
+                value: userEntity.uId,
+              );
+              emit(SuccessLoginWithGoogleState());
+            },
+          );
+        } else {
+          await _secureStorageRepository.saveData(
+            key: keyUserId,
+            value: userEntity.uId,
+          );
+          emit(SuccessLoginWithGoogleState());
+        }
       },
     );
   }
@@ -73,20 +84,33 @@ class LoginCubit extends Cubit<LoginStates> {
         emit(FailureLoginWithFacebookState(errorMessage: failure.message));
       },
       (userEntity) async {
-        var result = await userRepo.addUserData(userEntity: userEntity);
-
-        result.fold(
-          (failure) {
-            emit(FailureLoginWithFacebookState(errorMessage: failure.message));
-          },
-          (result) async {
-            await _secureStorageRepository.saveData(
-              key: keyUserId,
-              value: userEntity.uId,
-            );
-            emit(SuccessLoginWithFacebookState());
-          },
+        var isUserExists = await userRepo.checkIfUserExists(
+          uId: userEntity.uId,
         );
+
+        if (!isUserExists) {
+          var result = await userRepo.addUserData(userEntity: userEntity);
+          result.fold(
+            (failure) {
+              emit(
+                FailureLoginWithFacebookState(errorMessage: failure.message),
+              );
+            },
+            (result) async {
+              await _secureStorageRepository.saveData(
+                key: keyUserId,
+                value: userEntity.uId,
+              );
+              emit(SuccessLoginWithFacebookState());
+            },
+          );
+        } else {
+          await _secureStorageRepository.saveData(
+            key: keyUserId,
+            value: userEntity.uId,
+          );
+          emit(SuccessLoginWithFacebookState());
+        }
       },
     );
   }

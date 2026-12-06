@@ -1,9 +1,86 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
-import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
+import 'package:ecommerce_clean_architecture/features/checkout/presentation/payment_section/widgets/payment_option.dart';
+import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/payment_details_entity.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class PaymentSection extends StatefulWidget {
+  const PaymentSection({super.key});
+
+  @override
+  State<PaymentSection> createState() => _PaymentSectionState();
+}
+
+class _PaymentSectionState extends State<PaymentSection> {
+  int currentIndex = -1;
+  bool isSelected = false;
+
+  @override
+  Widget build(BuildContext context) {
+    var orderEntity = context.read<CheckOutCubit>().orderEntity;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 24),
+
+            Text(
+              LocaleKeys.checkout_paymentOptionMainText.tr(context: context),
+              style: AppStyles.textStyle13Bold,
+            ),
+
+            const SizedBox(height: 13),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(width: 16),
+                orderEntity.paymentDetailsEntity.provider ==
+                        PaymentProvider.stripe
+                    ? PaymentOption(
+                        isImage: true,
+                        paymentMethod: Assets.stripePaymentMethod,
+                        isSelected:
+                            orderEntity.paymentDetailsEntity.provider ==
+                            PaymentProvider.stripe,
+                        onTap: () {
+                          currentIndex = 1;
+                          setState(() {});
+                        },
+                      )
+                    : SizedBox(),
+                const SizedBox(width: 16),
+
+                orderEntity.paymentDetailsEntity.provider ==
+                        PaymentProvider.none
+                    ? PaymentOption(
+                        isImage: false,
+                        paymentMethod: "COD",
+                        isSelected:
+                            orderEntity.paymentDetailsEntity.provider ==
+                            PaymentProvider.none,
+                        onTap: () {
+                          currentIndex = 2;
+                          setState(() {});
+                        },
+                      )
+                    : SizedBox(),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // import 'package:ecommerce_clean_architecture/core/widgets/custom_card_number_text_field.dart';
 // import 'package:ecommerce_clean_architecture/core/widgets/custom_expire_date_text_field.dart';
 // import 'package:ecommerce_clean_architecture/core/functions/show_snack_bar.dart';
@@ -13,10 +90,6 @@ import 'package:ecommerce_clean_architecture/features/checkout/presentation/core
 // import 'package:ecommerce_clean_architecture/features/checkout/presentation/payment_section/cubits/payment_validation_cubit/payment_validation_state.dart';
 // import 'package:ecommerce_clean_architecture/features/checkout/presentation/payment_section/widgets/choose_payment_card_option.dart';
 // import 'package:ecommerce_clean_architecture/features/checkout/presentation/payment_section/widgets/make_card_as_default.dart';
-import 'package:ecommerce_clean_architecture/features/checkout/presentation/payment_section/widgets/payment_option.dart';
-import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 // class PaymentSection extends StatefulWidget {
 //   const PaymentSection({super.key});
@@ -149,68 +222,3 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 //     );
 //   }
 // }
-
-class PaymentSection extends StatefulWidget {
-  const PaymentSection({super.key});
-
-  @override
-  State<PaymentSection> createState() => _PaymentSectionState();
-}
-
-class _PaymentSectionState extends State<PaymentSection> {
-  int currentIndex = -1;
-  bool isSelected = false;
-  @override
-  Widget build(BuildContext context) {
-    var paymentMethod = context.read<CheckOutCubit>().orderEntity.paymentMethod;
-    var payWithCash = context.read<CheckOutCubit>().orderEntity.payWithCash;
-    var languageCode = context.locale.languageCode;
-    var checkOutCubit = context.read<CheckOutCubit>();
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 24),
-
-            Text(
-              LocaleKeys.checkout_paymentOptionMainText.tr(context: context),
-              style: AppStyles.textStyle13Bold,
-            ),
-
-            const SizedBox(height: 13),
-
-            payWithCash == false
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const SizedBox(width: 16),
-                      PaymentOption(
-                        paymentMethodImage: Assets.stripePaymentMethod,
-                        isSelected: paymentMethod == "Stripe",
-                        onTap: () {
-                          currentIndex = 1;
-                          checkOutCubit.updatePaymentOption(method: "Stripe");
-                          setState(() {});
-                        },
-                      ),
-                      const SizedBox(width: 16),
-                    ],
-                  )
-                : SizedBox(
-                    child: Text(
-                      languageCode == arabicLanguageCode
-                          ? "وسيلة الدفع كاش"
-                          : "Your Payment Method Is Cash",
-                      style: AppStyles.textStyle13Bold.copyWith(
-                        color: context.colors.textHint,
-                      ),
-                    ),
-                  ),
-          ],
-        ),
-      ),
-    );
-  }
-}

@@ -19,7 +19,7 @@ class CartItemModel {
   factory CartItemModel.fromJson(Map<String, dynamic> json) {
     return CartItemModel(
       productModel: ProductModel.fromJson(json["productModel"]),
-      quantity: json["quantity"],
+      quantity: (json["quantity"] as num?)?.toInt() ?? 0,
     );
   }
 

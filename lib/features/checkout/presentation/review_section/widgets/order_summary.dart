@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
+import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/payment_details_entity.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,11 @@ class OrderSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var payWithCash = context.watch<CheckOutCubit>().orderEntity.payWithCash;
+    var provider = context
+        .watch<CheckOutCubit>()
+        .orderEntity
+        .paymentDetailsEntity
+        .provider;
     var colorScheme = Theme.of(context).colorScheme;
 
     return Column(
@@ -64,7 +69,7 @@ class OrderSummary extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    payWithCash == true ? "40 جنية" : "0 جنية",
+                    provider == PaymentProvider.none ? "40 جنية" : "0 جنية",
                     style: AppStyles.textStyle13SemiBold.copyWith(
                       color: colorScheme.outline,
                     ),
@@ -84,7 +89,7 @@ class OrderSummary extends StatelessWidget {
                     style: AppStyles.textStyle16Bold,
                   ),
                   Text(
-                    "${payWithCash == true ? context.read<CheckOutCubit>().orderEntity.cartEntity.calculateTotalPrice().round() + 40 : context.read<CheckOutCubit>().orderEntity.cartEntity.calculateTotalPrice().round()} جنيه",
+                    "${provider == PaymentProvider.none ? context.read<CheckOutCubit>().orderEntity.cartEntity.calculateTotalPrice().round() + 40 : context.read<CheckOutCubit>().orderEntity.cartEntity.calculateTotalPrice().round()} جنيه",
                     style: AppStyles.textStyle16Bold,
                   ),
                 ],

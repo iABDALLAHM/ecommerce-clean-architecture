@@ -26,14 +26,14 @@ class ProductModel {
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
       productName: Map<String, String>.from(json['productName'] ?? {}),
-      productPrice: json["productPrice"],
-      productCode: json["productCode"],
-      description: json["productDiscription"],
-      isOrganicProduct: json["isOrganicProduct"],
-      expirationYears: json["expirationYears"],
-      numberOfCalories: json["numberOfCalories"],
-      unitAmount: json["unitAmount"],
-      productImageUrl: json["productImageUrl"],
+      productPrice: (json["productPrice"] as num?) ?? 0.0,
+      productCode: json["productCode"] ?? "",
+      description: json["productDiscription"] ?? "",
+      isOrganicProduct: (json["isOrganicProduct"] as bool?) ?? false,
+      expirationYears: json["expirationYears"] ?? "",
+      numberOfCalories: (json["numberOfCalories"] as num?)?.toInt() ?? 0,
+      unitAmount: (json["unitAmount"] as num?)?.toInt() ?? 0,
+      productImageUrl: json["productImageUrl"] ?? "",
     );
   }
 

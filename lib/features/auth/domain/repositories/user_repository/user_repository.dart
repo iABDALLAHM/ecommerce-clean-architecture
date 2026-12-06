@@ -8,4 +8,5 @@ abstract class UserRepository {
   Future<Either<Failure, void>> updateUserData({
     required UserEntity userEntity,
   });
+  Future<bool> checkIfUserExists({required String uId});
 }

@@ -1,7 +1,9 @@
 import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/notification_entity/notification_entity.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
@@ -31,6 +33,15 @@ class NotificationRepositoryImplementation implements NotificationRepository {
     } on CustomException catch (e) {
       log("error in NotificationRepoImplementation in getNotifications $e");
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getNotifications method in NotificationRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

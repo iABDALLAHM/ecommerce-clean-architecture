@@ -1,5 +1,9 @@
+import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
+
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
 import 'package:ecommerce_clean_architecture/core/services/database_service/database_service.dart';
@@ -35,6 +39,15 @@ class FeaturedProductsRepositoryImplementation
       return Right(productsList);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getFeaturedProducts method in FeaturedProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

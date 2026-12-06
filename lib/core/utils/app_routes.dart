@@ -9,13 +9,11 @@ import 'package:ecommerce_clean_architecture/features/main/presentation/home/wid
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/widgets/search_body.dart';
 import 'package:ecommerce_clean_architecture/features/onboarding/onboarding.dart';
 import 'package:ecommerce_clean_architecture/features/products/presentation/widgets/products_body.dart';
-import 'package:ecommerce_clean_architecture/features/profile/presentation/add_new_card/views/add_new_card_view.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/core/views/profile_view.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/my_orders/views/my_orders_view.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/user_profile/widgets/user_profile.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/about_us_body/widgets/about_us_body.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/favorite_products/views/favorite_view.dart';
-import 'package:ecommerce_clean_architecture/features/profile/presentation/wallet/views/my_cards_view.dart';
 import 'package:ecommerce_clean_architecture/features/review_and_rating/presentation/views/widgets/review_and_rating_wrapper.dart';
 import 'package:ecommerce_clean_architecture/features/splash/splash.dart';
 import 'package:go_router/go_router.dart';
@@ -117,21 +115,21 @@ class AppRoutes {
                 path: myOrders,
                 builder: (context, state) => MyOrdersView(),
               ),
-              GoRoute(
-                path: myPayments,
-                builder: (context, state) => MyCardsView(),
-                routes: [
-                  GoRoute(
-                    path: addNewPayment,
-                    builder: (context, state) {
-                      Map<String, dynamic> data =
-                          state.extra as Map<String, dynamic>;
-                      return AddNewCardView(data: data);
-                    },
-                  ),
-                ],
-              ),
 
+              // GoRoute(
+              //   path: myPayments,
+              //   builder: (context, state) => MyCardsView(),
+              //   routes: [
+              //     GoRoute(
+              //       path: addNewPayment,
+              //       builder: (context, state) {
+              //         Map<String, dynamic> data =
+              //             state.extra as Map<String, dynamic>;
+              //         return AddNewCardView(data: data);
+              //       },
+              //     ),
+              //   ],
+              // ),
               GoRoute(
                 path: favorite,
                 builder: (context, state) => FavoriteView(),
@@ -169,8 +167,8 @@ class AppRoutes {
       GoRoute(
         path: reviewOrder,
         builder: (context, state) {
-          OrderEntity orderEntity = state.extra as OrderEntity;
-          return ReviewOrderView(orderEntity: orderEntity);
+          Map<String, dynamic> data = state.extra as Map<String, dynamic>;
+          return ReviewOrderView(data: data);
         },
       ),
 

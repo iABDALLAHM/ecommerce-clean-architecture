@@ -212,11 +212,11 @@ class ProductInfo extends StatelessWidget {
             ),
             const SizedBox(width: 16),
 
-            BlocBuilder<GetReviewsCubit, GetReviewsState>(
-              builder: (context, state) {
-                if (state is SuccessGetReviewsState) {
-                  return Expanded(
-                    child: InfoDetailsBox(
+            Expanded(
+              child: BlocBuilder<GetReviewsCubit, GetReviewsState>(
+                builder: (context, state) {
+                  if (state is SuccessGetReviewsState) {
+                    return InfoDetailsBox(
                       icon: Assets.imagesStarIcon,
                       title: calculateAverageRating(
                         reviews: state.productReviewWithUserEntity,
@@ -225,24 +225,24 @@ class ProductInfo extends StatelessWidget {
                           "(${state.productReviewWithUserEntity.length}) ",
                       subTitle: LocaleKeys.itemDetails_itemDetailsReviewsItem
                           .tr(context: context),
-                    ),
-                  );
-                } else if (state is LoadingGetReviewsState) {
-                  return Center(child: CustomCircularProgressWidget());
-                } else if (state is EmptyGetReviewsState) {
-                  return Expanded(
-                    child: InfoDetailsBox(
-                      icon: Assets.imagesStarIcon,
-                      title: LocaleKeys.itemDetails_messages_nothing.tr(
-                        context: context,
+                    );
+                  } else if (state is LoadingGetReviewsState) {
+                    return Center(child: CustomCircularProgressWidget());
+                  } else if (state is EmptyGetReviewsState) {
+                    return Expanded(
+                      child: InfoDetailsBox(
+                        icon: Assets.imagesStarIcon,
+                        title: LocaleKeys.itemDetails_messages_nothing.tr(
+                          context: context,
+                        ),
+                        subTitle: LocaleKeys.itemDetails_itemDetailsReviewsItem
+                            .tr(context: context),
                       ),
-                      subTitle: LocaleKeys.itemDetails_itemDetailsReviewsItem
-                          .tr(context: context),
-                    ),
-                  );
-                }
-                return SizedBox();
-              },
+                    );
+                  }
+                  return SizedBox();
+                },
+              ),
             ),
           ],
         ),

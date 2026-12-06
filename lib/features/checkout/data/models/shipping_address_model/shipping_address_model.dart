@@ -38,14 +38,14 @@ class ShippingAddressModel {
 
   factory ShippingAddressModel.fromJson(Map<String, dynamic> json) {
     return ShippingAddressModel(
-      name: json["name"],
-      saveLocation: json["saveLocation"],
-      email: json["email"],
-      phone: json["phone"],
-      address: json["address"],
-      addressDetails: json["addressDetails"],
-      city: json["city"],
-      userId: json["userId"],
+      name: json["name"] ?? "",
+      saveLocation: (json["saveLocation"] as bool?) ?? false,
+      email: json["email"] ?? "",
+      phone: json["phone"] ?? "",
+      address: json["address"] ?? "",
+      addressDetails: json["addressDetails"] ?? "",
+      city: json["city"] ?? "",
+      userId: json["userId"] ?? "",
     );
   }
 

@@ -4,6 +4,6 @@ import 'package:flutter/material.dart';
 AppBar buildAuthAppBar({required String title, bool isBack = true}) {
   return AppBar(
     leading: isBack ? CustomArrowBackAppBar(isBack: isBack) : null,
-    title: Text(title,),
+    title: Text(title),
   );
 }

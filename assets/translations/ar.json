@@ -36,6 +36,7 @@
     "pending": "قيد الانتظار"
   },
   "errors": {
+    "unexpectedError": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
     "database": {
       "addDataError": "حدث خطأ أثناء إضافة البيانات، حاول مرة أخرى",
       "getDataError": "تعذر تحميل البيانات، تحقق من الاتصال بالإنترنت",
@@ -44,10 +45,29 @@
       "getQueryDataError": "حدث خطأ أثناء البحث عن البيانات",
       "removeDataError": "تعذر حذف البيانات",
       "updateDataError": "حدث خطأ ما اثناء تحديث البيانات",
-      "getStreamData": "حدث خطأ اثناء جلب البيانات"
+      "getStreamData": "حدث خطأ اثناء جلب البيانات",
+      "dataNotExist": "البيانات المطلوبة غير موجودة."
     },
     "storage": {
       "addFileError": "فشل تحميل الصورة إلي قاعدة البيانات"
+    },
+    "secureStorage": {
+      "deleteDataError": "تعذر حذف البيانات المحفوظة.",
+      "getDataError": "تعذر قراءة البيانات المحفوظة.",
+      "saveDataError": "تعذر حفظ البيانات."
+    },
+    "payment": {
+      "prepareIntentError": "تعذر تجهيز عملية الدفع. رمز الحالة: {statusCode}",
+      "networkError": "حدث خطأ في الاتصال بالإنترنت.",
+      "createIntentError": "تعذر إنشاء عملية الدفع.",
+      "incompleteError": "لم تكتمل عملية الدفع.",
+      "canceledError": "تم إلغاء عملية الدفع.",
+      "timeoutError": "انتهت مهلة الدفع، يرجى المحاولة مرة أخرى.",
+      "failedError": "فشلت عملية الدفع.",
+      "unexpectedError": "حدث خطأ غير متوقع أثناء الدفع."
+    },
+    "notification": {
+      "deviceTokenError": "تعذر الحصول على رمز إشعارات الجهاز."
     },
     "auth": {
       "generalError": "حدث خطأ ما برجاء المحاولة مرة آخرى",

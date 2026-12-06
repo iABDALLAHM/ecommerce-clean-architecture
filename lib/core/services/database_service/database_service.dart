@@ -68,4 +68,9 @@ abstract class DatabaseService {
     required String path,
     required QueryParams query,
   });
+
+  Future<bool> checkIfDataExists({
+    required String path,
+    required String documentId,
+  });
 }

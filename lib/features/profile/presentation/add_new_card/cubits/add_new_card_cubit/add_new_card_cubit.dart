@@ -1,6 +1,5 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/repositories/flutter_secure_storage_repository/secure_storage_repository.dart';
-import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/card_entity.dart';
 import 'package:ecommerce_clean_architecture/features/profile/domain/repositories/payment_repository/payment_repository.dart';
 import 'package:ecommerce_clean_architecture/features/profile/presentation/add_new_card/cubits/add_new_card_cubit/add_new_card_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,15 +27,7 @@ class AddNewCardCubit extends Cubit<AddNewCardState> {
   }) async {
     emit(LoadingAddNewCardState());
     var userId = await _secureStorageRepository.getData(key: keyUserId);
-    final CardEntity cardEntity = CardEntity(
-      cardHolderName: holderName,
-      cardNumber: cardNumber,
-      cardCvv: cardCVV,
-      cardExpiredDate: cardExpiredDate,
-      markAsDefault: markAsDefault,
-      cardImageType: kMasterCardIcon,
-      cardHolderId: userId,
-    );
+    final dynamic cardEntity = "";
     var result = await _paymentRepository.addNewCard(card: cardEntity);
     result.fold(
       (failure) => emit(FailureAddNewCardState(errorMessage: failure.message)),

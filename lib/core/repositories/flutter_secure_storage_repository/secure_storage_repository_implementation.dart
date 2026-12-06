@@ -35,7 +35,7 @@ class SecureStorageRepositoryImplementation implements SecureStorageRepository {
   }
 
   @override
-  Future<String> getData({required String key}) async {
+  Future<String?> getData({required String key}) async {
     try {
       var data = await _flutterSecureService.getData(key: key);
       return data;
@@ -43,7 +43,9 @@ class SecureStorageRepositoryImplementation implements SecureStorageRepository {
       log(
         "This Error Happend in SecureStorageRepositoryImplementation in getData method , the error is $e",
       );
-      return "This Error Happend in SecureStorageRepositoryImplementation in getData method , the error is $e";
+      return null;
+    } catch (e) {
+      return "General Error ${e.toString()}";
     }
   }
 

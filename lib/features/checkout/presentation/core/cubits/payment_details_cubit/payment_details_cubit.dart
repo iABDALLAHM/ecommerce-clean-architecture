@@ -1,6 +1,5 @@
 import 'package:ecommerce_clean_architecture/features/checkout/domain/repositories/order_repository/orders_repository.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/payment_details_cubit/payment_state.dart';
-import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/card_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -12,7 +11,7 @@ class PaymentDetailsCubit extends Cubit<PaymentState> {
 
   final OrdersRepository _ordersRepository;
 
-  Future<void> savePaymentDetails({required CardEntity cardEntity}) async {
+  Future<void> savePaymentDetails({required dynamic cardEntity}) async {
     emit(LoadingPaymentState());
     var result = await _ordersRepository.saveCardDetails(
       cardEntity: cardEntity,

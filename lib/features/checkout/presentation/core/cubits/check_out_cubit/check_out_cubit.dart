@@ -1,33 +1,43 @@
-import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/repositories/flutter_secure_storage_repository/secure_storage_repository.dart';
 import 'package:ecommerce_clean_architecture/core/services/get_it_service/get_it_service.dart';
 import 'package:ecommerce_clean_architecture/core/services/notification_service/push_notification_service.dart';
 import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_entity/cart_entity.dart';
+import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_item_entity/cart_item_entity.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/entities/order_entity/order_entity.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/entities/order_status_entity/order_status_entity.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/entities/shipping_address_entity/shipping_address_entity.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_states.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/function/generate_order_number.dart';
-import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/card_entity.dart';
+import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/payment_details_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class CheckOutCubit extends Cubit<CheckOutStates> {
   CheckOutCubit({required SecureStorageRepository secureStorageRepository})
-    : _secureStorageRepository = secureStorageRepository,
-      super(InitialCheckOutState());
+    : super(InitialCheckOutState());
 
   late OrderEntity orderEntity;
-  final SecureStorageRepository _secureStorageRepository;
+  late CartEntity cartEntity;
 
   void initializeOrder({
     CartEntity? cartEntity,
     OrderEntity? existingOrder,
     required String uId,
-  }) async {
+  }) {
     if (existingOrder != null) {
-      ShippingAddressEntity shippingAddressEntity = ShippingAddressEntity(
+      this.cartEntity = CartEntity(
+        items: existingOrder.cartEntity.items
+            .map(
+              (item) => CartItemEntity(
+                productEntity: item.productEntity,
+                quantity: item.quantity,
+              ),
+            )
+            .toList(),
+      );
+
+      final shippingAddressEntity = ShippingAddressEntity(
         userId: existingOrder.shippingAddressEntity.userId,
         email: existingOrder.shippingAddressEntity.email,
         phone: existingOrder.shippingAddressEntity.phone,
@@ -36,52 +46,76 @@ class CheckOutCubit extends Cubit<CheckOutStates> {
         addressDetails: existingOrder.shippingAddressEntity.addressDetails,
         city: existingOrder.shippingAddressEntity.city,
       );
+
       orderEntity = OrderEntity(
         uId: existingOrder.uId,
-        cartEntity: existingOrder.cartEntity,
+        cartEntity: this.cartEntity,
         shippingAddressEntity: shippingAddressEntity,
         date: DateTime.now(),
-        payWithCash: existingOrder.payWithCash,
         orderNumber: generateOrderNumber(),
         orderStatusEntity: OrderStatusEntity(),
-        totalPrice: existingOrder.totalPrice,
-        cardEntity: existingOrder.cardEntity,
-        fcmToken: existingOrder.fcmToken,
+        totalPrice: this.cartEntity.calculateTotalPrice(),
+        paymentDetailsEntity: PaymentDetailsEntity(),
+        fcmToken: existingOrder.fcmToken ?? "",
       );
-      emit(CheckOutLoadedState(orderEntity: orderEntity));
     } else {
+      this.cartEntity = CartEntity(
+        items: cartEntity!.items
+            .map(
+              (item) => CartItemEntity(
+                productEntity: item.productEntity,
+                quantity: item.quantity,
+              ),
+            )
+            .toList(),
+      );
+
       orderEntity = OrderEntity(
         uId: uId,
-        cartEntity: cartEntity!,
+        cartEntity: this.cartEntity,
         shippingAddressEntity: ShippingAddressEntity(userId: uId),
         date: DateTime.now(),
         orderNumber: generateOrderNumber(),
         orderStatusEntity: OrderStatusEntity(),
-        totalPrice: cartEntity.calculateTotalPrice(),
-        cardEntity: CardEntity(),
+        totalPrice: this.cartEntity.calculateTotalPrice(),
+        paymentDetailsEntity: PaymentDetailsEntity(),
         fcmToken: "",
       );
-      emit(CheckOutLoadedState(orderEntity: orderEntity));
     }
+
+    emit(CheckOutLoadedState(orderEntity: orderEntity));
   }
 
-  void updateShippingOptions({required bool payWith}) async {
-    orderEntity.payWithCash = payWith;
+  void updateShippingOptions({required PaymentProvider provider}) async {
+    final double subtotal = orderEntity.cartEntity.calculateTotalPrice();
+
+    orderEntity.paymentDetailsEntity.provider = provider;
+    orderEntity.paymentDetailsEntity.currency = "EGP";
+    orderEntity.paymentDetailsEntity.status = PaymentStatus.pending;
+    orderEntity.paymentDetailsEntity.transactionId = null;
+    orderEntity.paymentDetailsEntity.paidAt = null;
+
+    if (provider == PaymentProvider.stripe) {
+      orderEntity.totalPrice = subtotal;
+      orderEntity.paymentDetailsEntity.method = "card";
+    } else if (provider == PaymentProvider.none) {
+      orderEntity.totalPrice = subtotal + 40;
+      orderEntity.paymentDetailsEntity.method = "cod";
+    }
+
     var token = await getIt.get<PushNotificationService>().getDeviceToken();
+
     orderEntity.fcmToken = token;
     emit(CheckOutLoadedState(orderEntity: orderEntity));
   }
 
-  void updatePaymentOption({required String method}) {
-    orderEntity.paymentMethod = method;
-    emit(CheckOutLoadedState(orderEntity: orderEntity));
-  }
-
-  void updatePaymentCardDetails({required CardEntity cardEntity}) async {
-    var userHolderId = await _secureStorageRepository.getData(key: keyUserId);
-    orderEntity.cardEntity = cardEntity;
-    orderEntity.cardEntity.cardHolderId = userHolderId;
-    emit(CheckOutLoadedState(orderEntity: orderEntity));
+  void completePaymentDetails({required String transactionId}) {
+    if (orderEntity.paymentDetailsEntity.provider == PaymentProvider.stripe) {
+      orderEntity.paymentDetailsEntity.status = PaymentStatus.paid;
+      orderEntity.paymentDetailsEntity.transactionId = transactionId;
+      orderEntity.paymentDetailsEntity.paidAt = DateTime.now();
+      emit(CheckOutLoadedState(orderEntity: orderEntity));
+    }
   }
 
   void updateShippingAddress({required ShippingAddressEntity address}) {

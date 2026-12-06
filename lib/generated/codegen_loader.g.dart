@@ -53,6 +53,7 @@ class CodegenLoader extends AssetLoader {
       "pending": "قيد الانتظار",
     },
     "errors": {
+      "unexpectedError": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
       "database": {
         "addDataError": "حدث خطأ أثناء إضافة البيانات، حاول مرة أخرى",
         "getDataError": "تعذر تحميل البيانات، تحقق من الاتصال بالإنترنت",
@@ -62,8 +63,28 @@ class CodegenLoader extends AssetLoader {
         "removeDataError": "تعذر حذف البيانات",
         "updateDataError": "حدث خطأ ما اثناء تحديث البيانات",
         "getStreamData": "حدث خطأ اثناء جلب البيانات",
+        "dataNotExist": "البيانات المطلوبة غير موجودة.",
       },
       "storage": {"addFileError": "فشل تحميل الصورة إلي قاعدة البيانات"},
+      "secureStorage": {
+        "deleteDataError": "تعذر حذف البيانات المحفوظة.",
+        "getDataError": "تعذر قراءة البيانات المحفوظة.",
+        "saveDataError": "تعذر حفظ البيانات.",
+      },
+      "payment": {
+        "prepareIntentError":
+            "تعذر تجهيز عملية الدفع. رمز الحالة: {statusCode}",
+        "networkError": "حدث خطأ في الاتصال بالإنترنت.",
+        "createIntentError": "تعذر إنشاء عملية الدفع.",
+        "incompleteError": "لم تكتمل عملية الدفع.",
+        "canceledError": "تم إلغاء عملية الدفع.",
+        "timeoutError": "انتهت مهلة الدفع، يرجى المحاولة مرة أخرى.",
+        "failedError": "فشلت عملية الدفع.",
+        "unexpectedError": "حدث خطأ غير متوقع أثناء الدفع.",
+      },
+      "notification": {
+        "deviceTokenError": "تعذر الحصول على رمز إشعارات الجهاز.",
+      },
       "auth": {
         "generalError": "حدث خطأ ما برجاء المحاولة مرة آخرى",
         "weakPasswordError": "هذا كلمة المرور ضعيف",
@@ -446,6 +467,7 @@ class CodegenLoader extends AssetLoader {
       "pending": "Pending",
     },
     "errors": {
+      "unexpectedError": "An unexpected error occurred, please try again",
       "database": {
         "addDataError":
             "An error occurred while adding data, please try again.",
@@ -457,8 +479,28 @@ class CodegenLoader extends AssetLoader {
         "removeDataError": "Failed to delete data.",
         "updateDataError": "An error occurred while updating data.",
         "getStreamData": "An error occurred while fetching data.",
+        "dataNotExist": "The requested data does not exist.",
       },
       "storage": {"addFileError": "Failed to upload image to database."},
+      "secureStorage": {
+        "deleteDataError": "Failed to delete the saved data.",
+        "getDataError": "Failed to read the saved data.",
+        "saveDataError": "Failed to save the data.",
+      },
+      "payment": {
+        "prepareIntentError":
+            "Failed to prepare payment. Status code: {statusCode}",
+        "networkError": "An internet connection error occurred.",
+        "createIntentError": "Failed to create the payment.",
+        "incompleteError": "The payment was not completed.",
+        "canceledError": "Payment was canceled.",
+        "timeoutError": "Payment timed out. Please try again.",
+        "failedError": "Payment failed.",
+        "unexpectedError": "An unexpected error occurred during payment.",
+      },
+      "notification": {
+        "deviceTokenError": "Failed to retrieve the notification token.",
+      },
       "auth": {
         "generalError": "Something went wrong, please try again.",
         "weakPasswordError": "The password provided is too weak.",

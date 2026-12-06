@@ -18,6 +18,7 @@ class TrackOrderItem extends StatelessWidget {
     var orderEntity = context.read<OrderEntity>();
     var languageCode = context.locale.languageCode;
     var colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       padding: EdgeInsets.only(top: 19, bottom: 19, left: 15),
       decoration: BoxDecoration(color: colorScheme.surfaceContainer),

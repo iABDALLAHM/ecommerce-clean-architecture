@@ -1,14 +1,18 @@
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
 class PaymentOption extends StatelessWidget {
   const PaymentOption({
     super.key,
-    required this.paymentMethodImage,
+    required this.paymentMethod,
     required this.isSelected,
     required this.onTap,
+    required this.isImage,
   });
-  final String paymentMethodImage;
+  final String paymentMethod;
   final bool isSelected;
+  final bool isImage;
   final Function() onTap;
   @override
   Widget build(BuildContext context) {
@@ -22,12 +26,23 @@ class PaymentOption extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             width: 2,
-            color: isSelected ? colorScheme.primary : colorScheme.surface,
+            color: isSelected
+                ? colorScheme.primary
+                : colorScheme.outlineVariant,
           ),
         ),
         width: 70,
         height: 50,
-        child: Center(child: Image.asset(paymentMethodImage)),
+        child: Center(
+          child: isImage
+              ? Image.asset(paymentMethod)
+              : Text(
+                  paymentMethod,
+                  style: AppStyles.textStyle16Bold.copyWith(
+                    color: context.colorScheme.onSurface,
+                  ),
+                ),
+        ),
       ),
     );
   }

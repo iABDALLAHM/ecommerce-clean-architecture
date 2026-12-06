@@ -54,7 +54,6 @@ class ReviewOrderViewBody extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 context.go(AppRoutes.home);
-                orderEntity.cartEntity.items.clear();
               },
               child: Text(
                 LocaleKeys.checkout_reviewGoToMainButton.tr(context: context),

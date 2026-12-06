@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/address_cubit/address_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/address_cubit/address_state.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/widgets/custom_address_card.dart';
+import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/payment_details_entity.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,8 +32,8 @@ class _SelectAddressBottomSheetState extends State<SelectAddressBottomSheet> {
     var colorScheme = Theme.of(context).colorScheme;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.colorScheme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
@@ -211,16 +213,17 @@ class _SelectAddressBottomSheetState extends State<SelectAddressBottomSheet> {
                             height: 50,
                             child: ElevatedButton.icon(
                               onPressed: () {
-                                var payWithValue = context
+                                var provider = context
                                     .read<CheckOutCubit>()
                                     .orderEntity
-                                    .payWithCash;
+                                    .paymentDetailsEntity
+                                    .provider;
 
                                 if (shippingAddressEntity != null) {
                                   checkOutCubit.updateShippingAddress(
                                     address: shippingAddressEntity!,
                                   );
-                                  if (payWithValue == true) {
+                                  if (provider == PaymentProvider.none) {
                                     widget.controller.jumpToPage(3);
                                     context.pop();
                                   } else {

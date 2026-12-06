@@ -27,7 +27,7 @@ class AddOrderBlocListener extends StatelessWidget {
           context.read<CartCubit>().removeCartItems();
           context.go(
             AppRoutes.reviewOrder,
-            extra: context.read<CheckOutCubit>().orderEntity,
+            extra: {"orderEntity": context.read<CheckOutCubit>().orderEntity},
           );
         } else if (state is FailureAddOrderState) {
           showSnackBar(context, message: state.errorMessage);

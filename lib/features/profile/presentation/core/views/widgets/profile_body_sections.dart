@@ -52,12 +52,12 @@ class _ProfileBodySectionsState extends State<ProfileBodySections> {
               context.go("${AppRoutes.profile}${AppRoutes.myOrders}"),
         ),
         const SizedBox(height: 4),
-        ProfileBodyItem(
-          onPressed: () =>
-              context.go("${AppRoutes.profile}${AppRoutes.myPayments}"),
-          icon: Assets.imagesWalletIcon,
-          name: LocaleKeys.profile_myPaymentsSection.tr(context: context),
-        ),
+        // ProfileBodyItem(
+        //   onPressed: () =>
+        //       context.go("${AppRoutes.profile}${AppRoutes.myPayments}"),
+        //   icon: Assets.imagesWalletIcon,
+        //   name: LocaleKeys.profile_myPaymentsSection.tr(context: context),
+        // ),
         const SizedBox(height: 4),
         ProfileBodyItem(
           onPressed: () =>

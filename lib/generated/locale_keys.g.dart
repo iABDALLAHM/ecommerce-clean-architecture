@@ -37,6 +37,7 @@ abstract class LocaleKeys {
   static const orderStatus_delivered = 'orderStatus.delivered';
   static const orderStatus_pending = 'orderStatus.pending';
   static const orderStatus = 'orderStatus';
+  static const errors_unexpectedError = 'errors.unexpectedError';
   static const errors_database_addDataError = 'errors.database.addDataError';
   static const errors_database_getDataError = 'errors.database.getDataError';
   static const errors_database_getSingleDataError =
@@ -50,9 +51,33 @@ abstract class LocaleKeys {
   static const errors_database_updateDataError =
       'errors.database.updateDataError';
   static const errors_database_getStreamData = 'errors.database.getStreamData';
+  static const errors_database_dataNotExist = 'errors.database.dataNotExist';
   static const errors_database = 'errors.database';
   static const errors_storage_addFileError = 'errors.storage.addFileError';
   static const errors_storage = 'errors.storage';
+  static const errors_secureStorage_deleteDataError =
+      'errors.secureStorage.deleteDataError';
+  static const errors_secureStorage_getDataError =
+      'errors.secureStorage.getDataError';
+  static const errors_secureStorage_saveDataError =
+      'errors.secureStorage.saveDataError';
+  static const errors_secureStorage = 'errors.secureStorage';
+  static const errors_payment_prepareIntentError =
+      'errors.payment.prepareIntentError';
+  static const errors_payment_networkError = 'errors.payment.networkError';
+  static const errors_payment_createIntentError =
+      'errors.payment.createIntentError';
+  static const errors_payment_incompleteError =
+      'errors.payment.incompleteError';
+  static const errors_payment_canceledError = 'errors.payment.canceledError';
+  static const errors_payment_timeoutError = 'errors.payment.timeoutError';
+  static const errors_payment_failedError = 'errors.payment.failedError';
+  static const errors_payment_unexpectedError =
+      'errors.payment.unexpectedError';
+  static const errors_payment = 'errors.payment';
+  static const errors_notification_deviceTokenError =
+      'errors.notification.deviceTokenError';
+  static const errors_notification = 'errors.notification';
   static const errors_auth_generalError = 'errors.auth.generalError';
   static const errors_auth_weakPasswordError = 'errors.auth.weakPasswordError';
   static const errors_auth_emailAlreadyInUseError =

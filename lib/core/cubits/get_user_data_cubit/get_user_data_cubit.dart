@@ -22,15 +22,21 @@ class GetUserDataCubit extends Cubit<GetUserDataState> {
 
     var userId = await _secureStorageRepository.getData(key: keyUserId);
 
-    var result = await _userRepository.getUserData(uId: userId);
+    if (userId == null) {
+      emit(
+        FailureGetUserDataState(errorMessage: "فشل  في إيجاد بيانات المستخدم"),
+      );
+    } else {
+      var result = await _userRepository.getUserData(uId: userId);
 
-    result.fold(
-      (failure) {
-        emit(FailureGetUserDataState(errorMessage: failure.message));
-      },
-      (result) {
-        emit(SuccessGetUserDataState(userEntity: result));
-      },
-    );
+      result.fold(
+        (failure) {
+          emit(FailureGetUserDataState(errorMessage: failure.message));
+        },
+        (result) {
+          emit(SuccessGetUserDataState(userEntity: result));
+        },
+      );
+    }
   }
 }

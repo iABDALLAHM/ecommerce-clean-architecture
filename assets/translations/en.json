@@ -36,6 +36,7 @@
     "pending": "Pending"
   },
   "errors": {
+    "unexpectedError": "An unexpected error occurred, please try again",
     "database": {
       "addDataError": "An error occurred while adding data, please try again.",
       "getDataError": "Failed to load data, please check your internet connection.",
@@ -44,10 +45,29 @@
       "getQueryDataError": "An error occurred while searching for data.",
       "removeDataError": "Failed to delete data.",
       "updateDataError": "An error occurred while updating data.",
-      "getStreamData": "An error occurred while fetching data."
+      "getStreamData": "An error occurred while fetching data.",
+      "dataNotExist": "The requested data does not exist."
     },
     "storage": {
       "addFileError": "Failed to upload image to database."
+    },
+    "secureStorage": {
+      "deleteDataError": "Failed to delete the saved data.",
+      "getDataError": "Failed to read the saved data.",
+      "saveDataError": "Failed to save the data."
+    },
+    "payment": {
+      "prepareIntentError": "Failed to prepare payment. Status code: {statusCode}",
+      "networkError": "An internet connection error occurred.",
+      "createIntentError": "Failed to create the payment.",
+      "incompleteError": "The payment was not completed.",
+      "canceledError": "Payment was canceled.",
+      "timeoutError": "Payment timed out. Please try again.",
+      "failedError": "Payment failed.",
+      "unexpectedError": "An unexpected error occurred during payment."
+    },
+    "notification": {
+      "deviceTokenError": "Failed to retrieve the notification token."
     },
     "auth": {
       "generalError": "Something went wrong, please try again.",

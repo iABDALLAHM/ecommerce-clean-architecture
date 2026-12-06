@@ -30,11 +30,11 @@ class NotificationModel {
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
     return NotificationModel(
-      notificationImageUrl: json["notificationImageUrl"],
-      notificationBody: json["notificationBody"],
+      notificationImageUrl: json["notificationImageUrl"] ?? "",
+      notificationBody: json["notificationBody"] ?? "",
       notificationDate: (json["notificationDate"] as Timestamp).toDate(),
-      notificationId: json["notificationId"],
-      notificationSeen: json["notificationSeen"],
+      notificationId: json["notificationId"] ?? "",
+      notificationSeen: (json["notificationSeen"] as bool?) ?? false,
     );
   }
 

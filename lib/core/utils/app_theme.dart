@@ -39,7 +39,6 @@ abstract class AppTheme {
     extensions: [AppColors.light],
 
     appBarTheme: AppBarTheme(
-      
       centerTitle: true,
       elevation: 0,
       titleTextStyle: AppStyles.textStyle19Bold.copyWith(

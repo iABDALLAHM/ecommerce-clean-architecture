@@ -61,7 +61,6 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color dividerColor;
 
   static const light = AppColors(
-
     dividerColor: Color(0xFFF2F3F3),
 
     primarySurface: Color(0xFFECFDF5),

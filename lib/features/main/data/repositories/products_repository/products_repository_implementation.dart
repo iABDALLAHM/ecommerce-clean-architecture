@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/repositories/flutter_secure_storage_repository/secure_storage_repository.dart';
 import 'package:ecommerce_clean_architecture/features/main/domain/entities/product_entity/product_entity.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
@@ -45,6 +47,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
         "this error happend in ProductsRepoImplementation in getProducts method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -55,18 +66,31 @@ class ProductsRepositoryImplementation implements ProductsRepository {
     try {
       var result = await _secureStorageRepository.getData(key: keyUserId);
 
-      await databaseService.addNestedData(
-        path: BackendEndPoints.usersCollection,
-        subCollection: BackendEndPoints.favoriteProductsCollection,
-        data: ProductModel.fromEntity(productEntity: product).toMap(),
-        documentId: result,
-      );
-      return Right(null);
+      if (result == null) {
+        return Left(ServerFailure(message: "فشل في إيجاد بيانات المستخدم"));
+      } else {
+        await databaseService.addNestedData(
+          path: BackendEndPoints.usersCollection,
+          subCollection: BackendEndPoints.favoriteProductsCollection,
+          data: ProductModel.fromEntity(productEntity: product).toMap(),
+          documentId: result,
+        );
+        return Right(null);
+      }
     } on CustomException catch (e) {
       log(
         "this error happend in ProductsRepoImplementation in addFavoriteProducts method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in addFavoriteProduct method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -75,20 +99,33 @@ class ProductsRepositoryImplementation implements ProductsRepository {
     try {
       var userId = await _secureStorageRepository.getData(key: keyUserId);
 
-      var result = await databaseService.getNestedData(
-        path: BackendEndPoints.usersCollection,
-        subCollection: BackendEndPoints.favoriteProductsCollection,
-        documentId: userId,
-      );
-      List<ProductEntity> favProducts = (result as List)
-          .map((ele) => ProductModel.fromJson(ele).toEntity())
-          .toList();
-      return Right(favProducts);
+      if (userId == null) {
+        return Left(ServerFailure(message: "فشل في إيجاد بيانات المستخدم"));
+      } else {
+        var result = await databaseService.getNestedData(
+          path: BackendEndPoints.usersCollection,
+          subCollection: BackendEndPoints.favoriteProductsCollection,
+          documentId: userId,
+        );
+        List<ProductEntity> favProducts = (result as List)
+            .map((ele) => ProductModel.fromJson(ele).toEntity())
+            .toList();
+        return Right(favProducts);
+      }
     } on CustomException catch (e) {
       log(
         "this error happend in ProductsRepoImplementation in getFavoriteProducts method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getFavoriteProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -122,6 +159,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
         "this error happend in ProductsRepoImplementation in searchProducts method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in searchProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -131,19 +177,31 @@ class ProductsRepositoryImplementation implements ProductsRepository {
   }) async {
     try {
       var userId = await _secureStorageRepository.getData(key: keyUserId);
-
-      await databaseService.removeNestedData(
-        path: BackendEndPoints.usersCollection,
-        subCollection: BackendEndPoints.favoriteProductsCollection,
-        data: ProductModel.fromEntity(productEntity: product).toMap(),
-        documentId: userId,
-      );
-      return Right(null);
+      if (userId == null) {
+        return Left(ServerFailure(message: "فشل في إيجاد بيانات المستخدم"));
+      } else {
+        await databaseService.removeNestedData(
+          path: BackendEndPoints.usersCollection,
+          subCollection: BackendEndPoints.favoriteProductsCollection,
+          data: ProductModel.fromEntity(productEntity: product).toMap(),
+          documentId: userId,
+        );
+        return Right(null);
+      }
     } on CustomException catch (e) {
       log(
         "this error happend in ProductsRepoImplementation in removeFavoriteProduct method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in removeFavoriteProduct method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -163,6 +221,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
       return Right(highProductsPrice);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getHighPriceProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -180,6 +247,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
       return Right(lowProductsPrice);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getLowPriceProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -201,6 +277,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
       return Right(sortedByNameProducts);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getSortedProductsByName method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -222,6 +307,15 @@ class ProductsRepositoryImplementation implements ProductsRepository {
       return Right(sortedByNameProducts);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getFilterdProducts method in ProductsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

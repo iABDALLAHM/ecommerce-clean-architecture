@@ -29,7 +29,7 @@ import 'package:ecommerce_clean_architecture/core/services/database_service/fire
 import 'package:ecommerce_clean_architecture/core/services/local_database_service/local_storage_service.dart'
     as _i679;
 import 'package:ecommerce_clean_architecture/core/services/local_database_service/shared_pref_service.dart'
-    as _i342;
+    as _i725;
 import 'package:ecommerce_clean_architecture/core/services/notification_service/firebase_push_notification_service.dart'
     as _i473;
 import 'package:ecommerce_clean_architecture/core/services/notification_service/push_notification_service.dart'
@@ -110,13 +110,11 @@ import 'package:ecommerce_clean_architecture/features/main/presentation/home/cub
 import 'package:ecommerce_clean_architecture/features/main/presentation/notification/cubits/get_notifications_cubit/get_notifications_cubit.dart'
     as _i677;
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/save_recent_search_cubit/save_recent_search_suggestions_cubit.dart'
-    as _i547;
+    as _i943;
 import 'package:ecommerce_clean_architecture/features/main/presentation/search/cubits/search_cubit/search_cubit.dart'
     as _i683;
 import 'package:ecommerce_clean_architecture/features/onboarding/presentation/cubits/onboarding_cubit/onboarding_cubit.dart'
     as _i956;
-import 'package:ecommerce_clean_architecture/features/profile/data/repositories/payment_repository/payment_repository_implementation.dart'
-    as _i28;
 import 'package:ecommerce_clean_architecture/features/profile/domain/repositories/payment_repository/payment_repository.dart'
     as _i557;
 import 'package:ecommerce_clean_architecture/features/profile/presentation/add_new_card/cubits/add_new_card_cubit/add_new_card_cubit.dart'
@@ -127,8 +125,8 @@ import 'package:ecommerce_clean_architecture/features/profile/presentation/core/
     as _i116;
 import 'package:ecommerce_clean_architecture/features/profile/presentation/favorite_products/cubits/get_favorite_products_cubit/get_favorite_products_cubit.dart'
     as _i535;
-import 'package:ecommerce_clean_architecture/features/profile/presentation/my_orders/cubits/get_my_orders_cubit/get_my_orders_stream_cubit.dart'
-    as _i149;
+import 'package:ecommerce_clean_architecture/features/profile/presentation/my_orders/cubits/get_my_orders_cubit/get_my_orders_cubit.dart'
+    as _i303;
 import 'package:ecommerce_clean_architecture/features/profile/presentation/user_profile/cubits/update_user_email_cubit/update_user_email_cubit.dart'
     as _i761;
 import 'package:ecommerce_clean_architecture/features/profile/presentation/user_profile/cubits/update_user_name_cubit/update_user_name_cubit.dart'
@@ -193,7 +191,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1014.SupabaseStorageService(supabase: gh<_i454.Supabase>()),
     );
     gh.lazySingleton<_i679.LocalStorageService>(
-      () => _i342.SharedPrefService(
+      () => _i725.SharedPrefService(
         sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
     );
@@ -226,6 +224,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i869.UpdateUserPasswordCubit>(
       () => _i869.UpdateUserPasswordCubit(authRepo: gh<_i285.AuthRepository>()),
     );
+    gh.factory<_i391.AddNewCardCubit>(
+      () => _i391.AddNewCardCubit(
+        paymentRepository: gh<_i557.PaymentRepository>(),
+        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
+      ),
+    );
+    gh.factory<_i890.GetMyCardsCubit>(
+      () => _i890.GetMyCardsCubit(
+        paymentRepository: gh<_i557.PaymentRepository>(),
+        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
+      ),
+    );
     gh.factory<_i661.SendResetPasswordEmailCubit>(
       () => _i661.SendResetPasswordEmailCubit(
         authRepository: gh<_i285.AuthRepository>(),
@@ -246,25 +256,20 @@ extension GetItInjectableX on _i174.GetIt {
         databaseService: gh<_i15.DatabaseService>(),
       ),
     );
-    gh.lazySingleton<_i557.PaymentRepository>(
-      () => _i28.PaymentRepositoryImplementation(
-        databaseService: gh<_i15.DatabaseService>(),
-      ),
-    );
     gh.factory<_i776.GetMyOrdersCubit>(
       () => _i776.GetMyOrdersCubit(
         ordersRepository: gh<_i652.OrdersRepository>(),
         secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
     );
-    gh.factory<_i149.GetMyOrdersStreamCubit>(
-      () => _i149.GetMyOrdersStreamCubit(
+    gh.factory<_i303.GetMyOrdersCubit>(
+      () => _i303.GetMyOrdersCubit(
         ordersRepository: gh<_i652.OrdersRepository>(),
         secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
     );
-    gh.factory<_i547.SaveRecentSearchSuggestionsCubit>(
-      () => _i547.SaveRecentSearchSuggestionsCubit(
+    gh.factory<_i943.SaveRecentSearchSuggestionsCubit>(
+      () => _i943.SaveRecentSearchSuggestionsCubit(
         localStorageRepository: gh<_i993.LocalStorageRepository>(),
       ),
     );
@@ -396,18 +401,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1035.ProductsCubit>(
       () => _i1035.ProductsCubit(
         productsRepository: gh<_i120.ProductsRepository>(),
-      ),
-    );
-    gh.factory<_i391.AddNewCardCubit>(
-      () => _i391.AddNewCardCubit(
-        paymentRepository: gh<_i557.PaymentRepository>(),
-        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
-      ),
-    );
-    gh.factory<_i890.GetMyCardsCubit>(
-      () => _i890.GetMyCardsCubit(
-        paymentRepository: gh<_i557.PaymentRepository>(),
-        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
     );
     gh.factory<_i821.UpdateUserNameCubit>(

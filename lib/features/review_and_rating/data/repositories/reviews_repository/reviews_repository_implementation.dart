@@ -1,5 +1,9 @@
+import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
+
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
 import 'package:ecommerce_clean_architecture/core/models/query_params.dart';
@@ -33,6 +37,15 @@ class ReviewsRepositoryImplementation implements ReviewsRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in addReview method in ReviewsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -74,6 +87,15 @@ class ReviewsRepositoryImplementation implements ReviewsRepository {
       return Right(productsWithUsersList);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getAllReviewsForSpecificProduct method in ReviewsRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

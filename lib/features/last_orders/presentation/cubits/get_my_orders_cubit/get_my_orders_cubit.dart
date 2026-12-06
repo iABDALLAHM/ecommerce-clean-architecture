@@ -20,18 +20,24 @@ class GetMyOrdersCubit extends Cubit<GetMyOrdersState> {
   Future getMyOrders() async {
     var userId = await _secureStorageRepository.getData(key: keyUserId);
     emit(GetMyOrdersLoadingState());
-    var result = await _ordersRepository.getOrders(userId: userId);
-    result.fold(
-      (l) {
-        emit(GetMyOrdersFailureState(errorMessage: l.message));
-      },
-      (s) {
-        if (s.isEmpty) {
-          emit(GetMyOrdersEmptyState());
-        } else {
-          emit(GetMyOrdersSuccessState(listOfOrders: s));
-        }
-      },
-    );
+    if (userId == null) {
+      emit(
+        GetMyOrdersFailureState(errorMessage: "فشل  في إيجاد بيانات المستخدم"),
+      );
+    } else {
+      var result = await _ordersRepository.getOrders(userId: userId);
+      result.fold(
+        (l) {
+          emit(GetMyOrdersFailureState(errorMessage: l.message));
+        },
+        (s) {
+          if (s.isEmpty) {
+            emit(GetMyOrdersEmptyState());
+          } else {
+            emit(GetMyOrdersSuccessState(listOfOrders: s));
+          }
+        },
+      );
+    }
   }
 }

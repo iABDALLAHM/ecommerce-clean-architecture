@@ -1,12 +1,12 @@
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
-import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/card_entity.dart';
+// import 'package:ecommerce_clean_architecture/features/profile/domain/entities/payment_details_entity/payment_details_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class MyCardItem extends StatelessWidget {
   const MyCardItem({super.key, required this.cardEntity});
 
-  final CardEntity cardEntity;
+  final dynamic cardEntity;
 
   @override
   Widget build(BuildContext context) {

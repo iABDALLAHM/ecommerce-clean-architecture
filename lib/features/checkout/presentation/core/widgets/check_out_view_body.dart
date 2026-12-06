@@ -16,12 +16,15 @@ import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../profile/domain/entities/card_entity/payment_details_entity.dart';
+
 class CheckOutViewBody extends StatefulWidget {
   const CheckOutViewBody({
     super.key,
     required this.onChange,
     required this.isOldOrder,
   });
+
   final ValueChanged<int> onChange;
   final bool isOldOrder;
 
@@ -81,14 +84,10 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
             child: BlocListener<CheckoutPaymentCubit, CheckoutPaymentState>(
               listener: (context, state) {
                 if (state is SuccessCheckoutPaymentState) {
+                  _completePaymentDetails(transactionId: state.transactionId);
                   _triggerAddOrderCubit(context);
                 } else if (state is FailureCheckoutPaymentState) {
-                  showSnackBar(
-                    context,
-                    message: LocaleKeys.common_paymentFailed.tr(
-                      context: context,
-                    ),
-                  );
+                  showSnackBar(context, message: state.errorMessage);
                 }
               },
               child: CustomButton(
@@ -97,19 +96,20 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
                   currentPage: currentPage,
                 ),
                 onPressed: () {
-                  var payWithValue = context
+                  var provider = context
                       .read<CheckOutCubit>()
                       .orderEntity
-                      .payWithCash;
+                      .paymentDetailsEntity
+                      .provider;
 
                   if (currentPage == 0) {
-                    _handleShippingSectionValidation(context: context);
+                    _handleShippingSectionOptions(context: context);
                   } else if (currentPage == 1) {
                     _handleAddressSection(context);
                   } else if (currentPage == 2) {
                     _handlePaymentOptionsSection(context);
                   } else if (currentPage == 3) {
-                    if (payWithValue == true) {
+                    if (provider == PaymentProvider.none) {
                       _triggerAddOrderCubit(context);
                     } else {
                       _triggerCheckOutPayment(context);
@@ -120,23 +120,33 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
             ),
           ),
         ),
+
         const SizedBox(height: 100),
       ],
     );
   }
 
   void _triggerCheckOutPayment(BuildContext context) {
-    String paymentMethod =
-        context.read<CheckOutCubit>().orderEntity.paymentMethod ?? "";
+    var provider = context
+        .read<CheckOutCubit>()
+        .orderEntity
+        .paymentDetailsEntity
+        .provider;
     var amount = context.read<CheckOutCubit>().orderEntity.totalPrice;
-    context.read<CheckoutPaymentCubit>().pay(
-      paymentMethod: paymentMethod,
-      amount: (amount).toDouble() * 100,
-    );
+    if (provider != null) {
+      context.read<CheckoutPaymentCubit>().pay(
+        paymentProvider: provider,
+        amount: amount,
+      );
+    }
   }
 
-  void _handleShippingSectionValidation({required BuildContext context}) {
-    var payWithValue = context.read<CheckOutCubit>().orderEntity.payWithCash;
+  void _handleShippingSectionOptions({required BuildContext context}) {
+    var provider = context
+        .read<CheckOutCubit>()
+        .orderEntity
+        .paymentDetailsEntity
+        .provider;
     var addressCubit = context.read<AddressCubit>();
     var checkOutCubit = context.read<CheckOutCubit>();
     var address = context
@@ -144,7 +154,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         .orderEntity
         .shippingAddressEntity;
 
-    if (payWithValue != null) {
+    if (provider != null) {
       if (address.address != null) {
         pageController.nextPage(
           duration: Duration(milliseconds: 300),
@@ -178,7 +188,11 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   }
 
   void _handleAddressSection(BuildContext context) {
-    var payWithValue = context.read<CheckOutCubit>().orderEntity.payWithCash;
+    var provider = context
+        .read<CheckOutCubit>()
+        .orderEntity
+        .paymentDetailsEntity
+        .provider;
     var addressValidationCubit = context
         .read<AddressValidationCubit>()
         .vaildate();
@@ -187,7 +201,7 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         .orderEntity
         .shippingAddressEntity;
     if (addressValidationCubit) {
-      if (payWithValue == true) {
+      if (provider == PaymentProvider.none) {
         pageController.animateToPage(
           3,
           duration: Duration(milliseconds: 300),
@@ -204,6 +218,48 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
         context.read<AddressCubit>().saveAddress(addressEntity: addressEntity);
       }
     }
+  }
+
+  void _handlePaymentOptionsSection(BuildContext context) {
+    var provider = context
+        .read<CheckOutCubit>()
+        .orderEntity
+        .paymentDetailsEntity
+        .provider;
+
+    if (provider == null) {
+      showSnackBar(
+        context,
+        message: LocaleKeys.common_choosePaymentMethod.tr(context: context),
+      );
+    } else {
+      pageController.nextPage(
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+      );
+    }
+  }
+
+  void _triggerAddOrderCubit(BuildContext context) {
+    var orderEntity = context.read<CheckOutCubit>().orderEntity;
+    if (orderEntity.uId.isEmpty ||
+        orderEntity.shippingAddressEntity.name == null ||
+        orderEntity.paymentDetailsEntity.provider == null) {
+      showSnackBar(
+        context,
+        message: LocaleKeys.checkout_messages_completeTheInformation.tr(
+          context: context,
+        ),
+      );
+    } else {
+      context.read<AddOrderCubit>().addOrder(orderEntity: orderEntity);
+    }
+  }
+
+  void _completePaymentDetails({required String transactionId}) {
+    context.read<CheckOutCubit>().completePaymentDetails(
+      transactionId: transactionId,
+    );
   }
 
   // void _handlePaymentSection(BuildContext context) {
@@ -228,45 +284,4 @@ class _CheckOutViewBodyState extends State<CheckOutViewBody> {
   //     );
   //   }
   // }
-
-  void _handlePaymentOptionsSection(BuildContext context) {
-    String? paymentMethod =
-        context.read<CheckOutCubit>().orderEntity.paymentMethod ?? "";
-    var payWithValue = context.read<CheckOutCubit>().orderEntity.payWithCash;
-
-    if (payWithValue == true) {
-      pageController.nextPage(
-        duration: Duration(milliseconds: 300),
-        curve: Curves.easeIn,
-      );
-    } else {
-      if (paymentMethod.isNotEmpty) {
-        pageController.nextPage(
-          duration: Duration(milliseconds: 300),
-          curve: Curves.easeIn,
-        );
-      } else {
-        showSnackBar(
-          context,
-          message: LocaleKeys.common_choosePaymentMethod.tr(context: context),
-        );
-      }
-    }
-  }
-
-  void _triggerAddOrderCubit(BuildContext context) {
-    var orderEntity = context.read<CheckOutCubit>().orderEntity;
-    if (orderEntity.uId.isEmpty ||
-        orderEntity.shippingAddressEntity.name == null ||
-        orderEntity.payWithCash == null) {
-      showSnackBar(
-        context,
-        message: LocaleKeys.checkout_messages_completeTheInformation.tr(
-          context: context,
-        ),
-      );
-    } else {
-      context.read<AddOrderCubit>().addOrder(orderEntity: orderEntity);
-    }
-  }
 }

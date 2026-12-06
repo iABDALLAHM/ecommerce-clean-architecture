@@ -18,11 +18,11 @@ class ProductReviewModel {
 
   factory ProductReviewModel.fromJson(Map<String, dynamic> json) {
     return ProductReviewModel(
-      productCode: json["productCode"],
+      productCode: json["productCode"] ?? "",
       reviewDate: (json["reviewDate"] as Timestamp).toDate(),
-      reviewerMessage: json["reviewerMessage"],
-      reviewerRating: json["reviewerRating"],
-      reviewerUid: json["reviewerUid"],
+      reviewerMessage: json["reviewerMessage"] ?? "",
+      reviewerRating: json["reviewerRating"] ?? "",
+      reviewerUid: json["reviewerUid"] ?? "",
     );
   }
 

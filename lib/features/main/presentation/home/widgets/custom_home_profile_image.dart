@@ -21,10 +21,10 @@ class _CustomHomeProfileImageState extends State<CustomHomeProfileImage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 48,
-      height: 48,
+      width: 52,
+      height: 52,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(15),
         color: context.colors.primaryLight,
       ),
       child: BlocBuilder<GetUserDataCubit, GetUserDataState>(
@@ -32,6 +32,8 @@ class _CustomHomeProfileImageState extends State<CustomHomeProfileImage> {
           if (state is SuccessGetUserDataState) {
             return ClipOval(
               child: Image.network(
+                width: 40,
+                height: 40,
                 fit: BoxFit.cover,
                 state.userEntity.userImage,
                 errorBuilder: (context, error, stackTrace) {

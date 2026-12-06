@@ -9,7 +9,6 @@ class AboutUsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       appBar: buildProfileAppBar(
         context,
         title: LocaleKeys.profile_whoArePageAppBar.tr(context: context),

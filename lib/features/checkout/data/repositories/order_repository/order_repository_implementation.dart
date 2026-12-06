@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
 import 'package:ecommerce_clean_architecture/core/models/query_params.dart';
@@ -8,8 +10,8 @@ import 'package:ecommerce_clean_architecture/core/services/database_service/data
 import 'package:ecommerce_clean_architecture/core/utils/backend_end_points.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/repositories/order_repository/orders_repository.dart';
-import 'package:ecommerce_clean_architecture/features/profile/data/models/card_model/card_model.dart';
-import 'package:ecommerce_clean_architecture/features/profile/domain/entities/card_entity/card_entity.dart';
+// import 'package:ecommerce_clean_architecture/features/profile/data/models/payment_details_model/payment_details_model.dart';
+// import 'package:ecommerce_clean_architecture/features/profile/domain/entities/payment_details_entity/payment_details_entity.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: OrdersRepository)
@@ -33,25 +35,16 @@ class OrderRepositoryImplementation implements OrdersRepository {
         "This Error in OrderRepoImplementation in add Order method ${e.toString()}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in addOrder method in OrderRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
-  }
-
-  @override
-  Stream<List<OrderEntity>> getStreamOrders({required String userId}) {
-    return databaseService
-        .getQueryStreamData(
-          path: BackendEndPoints.ordersCollection,
-          query: QueryParams(
-            conditions: [QueryCondition(field: "uId", isEqualTo: userId)],
-          ),
-        )
-        .map((docsList) {
-          final myOrdersList = (docsList as List)
-              .map((doc) => OrderModel.fromJson(doc).toEntity())
-              .toList();
-
-          return myOrdersList;
-        });
   }
 
   @override
@@ -68,21 +61,39 @@ class OrderRepositoryImplementation implements OrdersRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in saveAddress method in OrderRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
   @override
   Future<Either<Failure, void>> saveCardDetails({
-    required CardEntity cardEntity,
+    required dynamic cardEntity,
   }) async {
     try {
       await databaseService.addData(
         path: BackendEndPoints.cardsCollection,
-        data: CardModel.fromEntity(cardEntity: cardEntity).toMap(),
+        data: {},
       );
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in saveCardDetails method in OrderRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -104,6 +115,15 @@ class OrderRepositoryImplementation implements OrdersRepository {
       return Right(listOfAddress);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getAddress method in OrderRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -127,6 +147,15 @@ class OrderRepositoryImplementation implements OrdersRepository {
       return Right(listOfOrders);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getOrders method in OrderRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

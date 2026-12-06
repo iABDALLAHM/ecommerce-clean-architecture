@@ -45,7 +45,10 @@ class FirestoreService implements DatabaseService {
     required Map<String, dynamic> data,
   }) async {
     try {
-      await firestore.collection(path).doc(documentId).set(data);
+      await firestore
+          .collection(path)
+          .doc(documentId)
+          .set(data, SetOptions(merge: true));
     } catch (e) {
       throw CustomException(
         exceptionMeassge: LocaleKeys.errors_database_addDataError.tr(),
@@ -302,6 +305,21 @@ class FirestoreService implements DatabaseService {
     } catch (e) {
       throw CustomException(
         exceptionMeassge: LocaleKeys.errors_database_getDataError.tr(),
+      );
+    }
+  }
+
+  @override
+  Future<bool> checkIfDataExists({
+    required String path,
+    required String documentId,
+  }) async {
+    try {
+      final doc = await firestore.collection(path).doc(documentId).get();
+      return doc.exists;
+    } catch (e) {
+      throw CustomException(
+        exceptionMeassge: LocaleKeys.errors_database_dataNotExist.tr(),
       );
     }
   }

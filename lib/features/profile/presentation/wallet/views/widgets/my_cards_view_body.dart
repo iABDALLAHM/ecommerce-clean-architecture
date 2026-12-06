@@ -36,36 +36,36 @@ class _MyCardsViewBodyState extends State<MyCardsViewBody> {
       child: Column(
         children: [
           const SizedBox(height: 16),
-          BlocBuilder<GetMyCardsCubit, GetMyCardsState>(
-            builder: (context, state) {
-              if (state is SuccessGetMyCardsState) {
-                return Expanded(
-                  child: ListView.builder(
+          Expanded(
+            child: BlocBuilder<GetMyCardsCubit, GetMyCardsState>(
+              builder: (context, state) {
+                if (state is SuccessGetMyCardsState) {
+                  return ListView.builder(
                     itemCount: state.cardsList.length,
                     itemBuilder: (context, index) {
                       return MyCardItem(cardEntity: state.cardsList[index]);
                     },
-                  ),
-                );
-              } else if (state is LoadingGetMyCardsState) {
-                return Expanded(child: CustomCircularProgressWidget());
-              } else if (state is FailureGetMyCardsState) {
-                return Expanded(child: Text(state.errorMessage));
-              } else if (state is EmptyCardsState) {
-                return Expanded(
-                  child: Text(
-                    LocaleKeys.profile_messages_youDoNotHaveAnyCards.tr(
-                      context: context,
+                  );
+                } else if (state is LoadingGetMyCardsState) {
+                  return Expanded(child: CustomCircularProgressWidget());
+                } else if (state is FailureGetMyCardsState) {
+                  return Expanded(child: Text(state.errorMessage));
+                } else if (state is EmptyCardsState) {
+                  return Expanded(
+                    child: Text(
+                      LocaleKeys.profile_messages_youDoNotHaveAnyCards.tr(
+                        context: context,
+                      ),
+                      style: AppStyles.textStyle19Bold.copyWith(
+                        color: colorScheme.onPrimary,
+                      ),
                     ),
-                    style: AppStyles.textStyle19Bold.copyWith(
-                      color: colorScheme.onPrimary,
-                    ),
-                  ),
-                );
-              } else {
-                return Expanded(child: SizedBox());
-              }
-            },
+                  );
+                } else {
+                  return Expanded(child: SizedBox());
+                }
+              },
+            ),
           ),
 
           SizedBox(height: MediaQuery.sizeOf(context).height * 0.4),
@@ -74,8 +74,8 @@ class _MyCardsViewBodyState extends State<MyCardsViewBody> {
             width: double.infinity,
             child: CustomWalletButton(
               onPressed: () {
-                var addNewCardCubit = context.read<AddNewCardCubit>();
-                var getMyCardsCubit = context.read<GetMyCardsCubit>();
+                var addNewCardCubit = context.read();
+                var getMyCardsCubit = context.read();
 
                 context.push(
                   "${AppRoutes.profile}${AppRoutes.myPayments}${AppRoutes.addNewPayment}",

@@ -16,7 +16,10 @@ class FeaturedProductModel {
   }
 
   factory FeaturedProductModel.fromJson({required Map<String, dynamic> json}) {
-    return FeaturedProductModel(imageUrl: json["imageUrl"], id: json["id"]);
+    return FeaturedProductModel(
+      imageUrl: json["imageUrl"] ?? "",
+      id: json["id"] ?? "",
+    );
   }
 
   FeaturedProductEntity toEntity() {

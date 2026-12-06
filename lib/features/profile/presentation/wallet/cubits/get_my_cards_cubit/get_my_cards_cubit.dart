@@ -18,21 +18,28 @@ class GetMyCardsCubit extends Cubit<GetMyCardsState> {
   final SecureStorageRepository _secureStorageRepository;
 
   Future getAllMyCards() async {
-    var userId = await _secureStorageRepository.getData(key: keyUserId);
     emit(LoadingGetMyCardsState());
-    var result = await _paymentRepository.getMyCards(uId: userId);
+    var userId = await _secureStorageRepository.getData(key: keyUserId);
 
-    result.fold(
-      (failure) {
-        emit(FailureGetMyCardsState(errorMessage: failure.message));
-      },
-      (result) {
-        if (result.isEmpty) {
-          emit(EmptyCardsState());
-        } else {
-          emit(SuccessGetMyCardsState(cardsList: result));
-        }
-      },
-    );
+    if (userId == null) {
+      emit(
+        FailureGetMyCardsState(errorMessage: "فشل في إيجاد بيانات المستخدم"),
+      );
+    } else {
+      var result = await _paymentRepository.getMyCards(uId: userId);
+
+      result.fold(
+        (failure) {
+          emit(FailureGetMyCardsState(errorMessage: failure.message));
+        },
+        (result) {
+          if (result.isEmpty) {
+            emit(EmptyCardsState());
+          } else {
+            emit(SuccessGetMyCardsState(cardsList: result));
+          }
+        },
+      );
+    }
   }
 }

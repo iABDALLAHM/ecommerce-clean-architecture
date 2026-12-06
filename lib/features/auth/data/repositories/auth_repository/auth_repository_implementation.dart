@@ -1,9 +1,11 @@
 import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/features/auth/auth.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
@@ -29,6 +31,15 @@ class AuthRepositoryImplementation implements AuthRepository {
         "error happend in AuthRepoImplementation in createNewAccount the error : $e",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in createNewAccount in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -39,11 +50,19 @@ class AuthRepositoryImplementation implements AuthRepository {
   }) async {
     try {
       var user = await authService.signIn(email: email, password: password);
-
       return Right(user.uid);
     } on CustomException catch (e) {
       log("error happend in AuthRepoImplementation in signIn the error : $e");
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in signIn in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -57,6 +76,15 @@ class AuthRepositoryImplementation implements AuthRepository {
         "error happend in AuthRepoImplementation in signOut the error : ${e.exceptionMeassge}",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in signOut in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -75,8 +103,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       log(
         "error happend in AuthRepoImplementation in updatePassword the error : $e",
       );
+      return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in updatePassword in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
       return Left(
-        ServerFailure(message: "the error happend in updatePassword method $e"),
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
       );
     }
   }
@@ -91,6 +126,15 @@ class AuthRepositoryImplementation implements AuthRepository {
         "error happend in AuthRepoImplementation in deleteCurrentUser the error : $e",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in deleteCurrentUser in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -101,6 +145,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       return Right(result);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getCurrentUserId in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -113,6 +166,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in sendResetPasswordEmail in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -126,6 +188,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in updateEmail in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -142,6 +213,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in confirmationPassword in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -154,12 +234,21 @@ class AuthRepositoryImplementation implements AuthRepository {
         name: userCredential.user?.displayName ?? "",
         email: userCredential.user?.email ?? "",
         uId: userCredential.user?.uid ?? "",
-        userImage: kDefaultUserImageUrl,
+        userImage: userCredential.user?.photoURL ?? kDefaultUserImageUrl,
       ).toEntity();
 
       return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in signInWithGoogle in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -172,12 +261,21 @@ class AuthRepositoryImplementation implements AuthRepository {
         name: userCredential.user?.displayName ?? "",
         email: userCredential.user?.email ?? "",
         uId: userCredential.user?.uid ?? "",
-        userImage: userCredential.user?.photoURL ?? "",
+        userImage: userCredential.user?.photoURL ?? kDefaultUserImageUrl,
       ).toEntity();
 
       return Right(userEntity);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in signInWithFacebook in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -190,6 +288,15 @@ class AuthRepositoryImplementation implements AuthRepository {
       return Right(null);
     } on CustomException catch (e) {
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in confirmChangeEmail in method in AuthRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 }

@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:dartz/dartz.dart';
 import 'package:ecommerce_clean_architecture/core/errors/custom_exception.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:ecommerce_clean_architecture/core/errors/failure.dart';
 import 'package:ecommerce_clean_architecture/core/errors/server_failure.dart';
 import 'package:ecommerce_clean_architecture/core/services/database_service/database_service.dart';
@@ -30,6 +32,15 @@ class UserRepositoryImplementation implements UserRepository {
         "error happend in UserRepoImplementation in addUserData the error : $e",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in addUserData method in UserRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -48,6 +59,15 @@ class UserRepositoryImplementation implements UserRepository {
         "error happend in UserRepoImplementation in getUserData the error : $e",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in getUserData method in UserRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
     }
   }
 
@@ -68,6 +88,30 @@ class UserRepositoryImplementation implements UserRepository {
         "error happend in UserRepoImplementation in updateUserData the error : $e",
       );
       return Left(ServerFailure(message: e.exceptionMeassge));
+    } catch (e, stackTrace) {
+      log(
+        "Unexpected error in updateUserData method in UserRepositoryImplementation",
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return Left(
+        ServerFailure(message: LocaleKeys.errors_unexpectedError.tr()),
+      );
+    }
+  }
+
+  @override
+  Future<bool> checkIfUserExists({required String uId}) async {
+    try {
+      return await databaseService.checkIfDataExists(
+        path: BackendEndPoints.usersCollection,
+        documentId: uId,
+      );
+    } on CustomException catch (e) {
+      log(
+        "error happend in UserRepoImplementation in checkIfUserExists the error : $e",
+      );
+      return false;
     }
   }
 }

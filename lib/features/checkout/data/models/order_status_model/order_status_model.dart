@@ -42,10 +42,10 @@ class OrderStatusModel {
 
   factory OrderStatusModel.fromJson(Map<String, dynamic> json) {
     return OrderStatusModel(
-      acceptOrder: json["acceptOrder"],
-      orderShipped: json["orderShipped"],
-      outOfDelivery: json["outOfDelivery"],
-      orderDelivered: json["orderDelivered"],
+      acceptOrder: (json["acceptOrder"] as bool?) ?? false,
+      orderShipped: (json["orderShipped"] as bool?) ?? false,
+      outOfDelivery: (json["outOfDelivery"] as bool?) ?? false,
+      orderDelivered: (json["orderDelivered"] as bool?) ?? false,
       acceptedAt: json["acceptedAt"] != null
           ? (json["acceptedAt"] as Timestamp).toDate()
           : null,

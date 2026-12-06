@@ -26,21 +26,24 @@ class AddReviewCubit extends Cubit<AddReviewState> {
   }) async {
     var userId = await _secureStorageRepository.getData(key: keyUserId);
     emit(LoadingAddReviewState());
+    if (userId == null) {
+      emit(FailureAddReviewState(errorMessage: "فشل في إيجاد بيانات المستخدم"));
+    } else {
+      ProductReviewEntity productReviewEntity = ProductReviewEntity(
+        productCode: productCode,
+        reviewDate: date,
+        reviewerMessage: reviewerMessage,
+        reviewerRating: reviewerRating,
+        reviewerUid: userId,
+      );
+      var result = await _reviewsRepository.addReview(
+        productReviewEntity: productReviewEntity,
+      );
 
-    ProductReviewEntity productReviewEntity = ProductReviewEntity(
-      productCode: productCode,
-      reviewDate: date,
-      reviewerMessage: reviewerMessage,
-      reviewerRating: reviewerRating,
-      reviewerUid: userId,
-    );
-    var result = await _reviewsRepository.addReview(
-      productReviewEntity: productReviewEntity,
-    );
-
-    result.fold(
-      (failure) => emit(FailureAddReviewState(errorMessage: failure.message)),
-      (success) => emit(SuccessAddReviewState()),
-    );
+      result.fold(
+        (failure) => emit(FailureAddReviewState(errorMessage: failure.message)),
+        (success) => emit(SuccessAddReviewState()),
+      );
+    }
   }
 }
