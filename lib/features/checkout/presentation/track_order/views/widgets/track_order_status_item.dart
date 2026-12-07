@@ -34,7 +34,6 @@ class TrackOrderStatusItem extends StatelessWidget {
           Row(
             children: [
               Container(
-                color: context.colors.primaryContainerLight,
                 child: stepStatus == true
                     ? SvgPicture.asset(stepImageOn)
                     : SvgPicture.asset(stepImageOff),

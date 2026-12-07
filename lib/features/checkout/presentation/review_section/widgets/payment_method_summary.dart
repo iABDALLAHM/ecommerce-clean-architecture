@@ -29,6 +29,7 @@ class PaymentMethodSummary extends StatelessWidget {
         color: colorScheme.surfaceContainerLowest,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             LocaleKeys.checkout_paymentMethod.tr(context: context),
@@ -42,7 +43,9 @@ class PaymentMethodSummary extends StatelessWidget {
               Spacer(),
               provider == PaymentProvider.none
                   ? Text(
-                      languageCode == arabicLanguageCode ? "الدفع كاش" : "Cash",
+                      languageCode == arabicLanguageCode
+                          ? "الدفع كاش"
+                          : "Cash (COD)",
                       style: AppStyles.textStyle13Regular.copyWith(
                         color: colorScheme.outline,
                       ),
@@ -54,7 +57,6 @@ class PaymentMethodSummary extends StatelessWidget {
                     ),
               const SizedBox(width: 30),
               CachedNetworkImage(
-                
                 imageUrl: kMasterCardIcon,
                 errorWidget: (context, url, error) {
                   return Icon(Icons.wallet);

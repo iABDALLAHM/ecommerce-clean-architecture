@@ -23,6 +23,8 @@ class AddressSummary extends StatelessWidget {
         color: colorScheme.surfaceContainerLowest,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Text(
             LocaleKeys.checkout_shippingAddress.tr(context: context),
