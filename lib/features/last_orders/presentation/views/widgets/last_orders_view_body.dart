@@ -1,5 +1,5 @@
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_cubit.dart';
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_state.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_cubit.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_state.dart';
 import 'package:ecommerce_clean_architecture/features/last_orders/presentation/views/widgets/custom_order_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +14,7 @@ class LastOrdersViewBody extends StatefulWidget {
 class _LastOrdersViewBodyState extends State<LastOrdersViewBody> {
   @override
   void initState() {
-    context.read<GetMyOrdersCubit>().getMyOrders();
+    context.read<GetMyLastOrdersCubit>().getMyOrders();
     super.initState();
   }
 
@@ -22,9 +22,9 @@ class _LastOrdersViewBodyState extends State<LastOrdersViewBody> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
-      child: BlocBuilder<GetMyOrdersCubit, GetMyOrdersState>(
+      child: BlocBuilder<GetMyLastOrdersCubit, GetMyLastOrdersState>(
         builder: (context, state) {
-          if (state is GetMyOrdersSuccessState) {
+          if (state is GetMyLastOrdersSuccessState) {
             List deliverdItems = state.listOfOrders
                 .where(
                   (order) => order.orderStatusEntity.orderDelivered == true,
@@ -37,7 +37,7 @@ class _LastOrdersViewBodyState extends State<LastOrdersViewBody> {
               separatorBuilder: (context, index) => SizedBox(height: 10),
               itemCount: deliverdItems.length,
             );
-          } else if (state is GetMyOrdersLoadingState) {
+          } else if (state is GetMyLastOrdersLoadingState) {
             return Center(child: CircularProgressIndicator());
           }
           return SizedBox();

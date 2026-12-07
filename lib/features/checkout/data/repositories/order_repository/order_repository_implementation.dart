@@ -10,8 +10,6 @@ import 'package:ecommerce_clean_architecture/core/services/database_service/data
 import 'package:ecommerce_clean_architecture/core/utils/backend_end_points.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/repositories/order_repository/orders_repository.dart';
-// import 'package:ecommerce_clean_architecture/features/profile/data/models/payment_details_model/payment_details_model.dart';
-// import 'package:ecommerce_clean_architecture/features/profile/domain/entities/payment_details_entity/payment_details_entity.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: OrdersRepository)

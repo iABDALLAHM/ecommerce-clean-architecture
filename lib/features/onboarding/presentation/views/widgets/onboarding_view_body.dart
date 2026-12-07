@@ -21,21 +21,33 @@ class OnboardingViewBody extends StatefulWidget {
 class _OnboardingViewBodyState extends State<OnboardingViewBody> {
   late PageController pageController;
   int currentPage = 0;
+
   @override
   void initState() {
     pageController = PageController();
-    pageController.addListener(() {
-      currentPage = pageController.page!.round();
-      setState(() {});
-    });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: OnBoardingPageView(pageController: pageController)),
+        Expanded(
+          child: OnBoardingPageView(
+            pageController: pageController,
+            onPageChanged: (value) {
+              setState(() {
+                currentPage = value;
+              });
+            },
+          ),
+        ),
         CustomIndicator(currentPage: currentPage),
         const SizedBox(height: 29),
         currentPage == 1

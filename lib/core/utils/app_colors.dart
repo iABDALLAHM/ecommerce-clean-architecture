@@ -137,7 +137,3 @@ class AppColors extends ThemeExtension<AppColors> {
   }
 }
 
-extension ThemeShortcuts on BuildContext {
-  ColorScheme get colorScheme => Theme.of(this).colorScheme;
-  AppColors get colors => Theme.of(this).extension<AppColors>()!;
-}

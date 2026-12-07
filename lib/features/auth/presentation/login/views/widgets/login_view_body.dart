@@ -130,13 +130,6 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                       icon: Assets.imagesGoogleSocialIcon,
                     ),
                     const SizedBox(height: 16),
-                    SocialCustomButton(
-                      onPressed: () {},
-                      text: LocaleKeys.auth_loginPage_signInWithAppleButton.tr(
-                        context: context,
-                      ),
-                      icon: Assets.imagesAppleSocialIcon,
-                    ),
                   ],
                 ),
               ),

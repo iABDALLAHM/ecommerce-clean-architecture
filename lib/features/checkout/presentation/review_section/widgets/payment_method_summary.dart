@@ -1,6 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
-import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
@@ -30,46 +30,13 @@ class PaymentMethodSummary extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                LocaleKeys.checkout_paymentMethod.tr(context: context),
-                style: AppStyles.textStyle13Bold,
-              ),
-              Spacer(),
-              Icon(Icons.edit_outlined, color: colorScheme.outline),
-              const SizedBox(width: 6),
-              Text(
-                LocaleKeys.checkout_paymentMethodEditButton.tr(
-                  context: context,
-                ),
-                style: AppStyles.textStyle13SemiBold.copyWith(
-                  color: context.colors.textHint,
-                ),
-              ),
-            ],
+          Text(
+            LocaleKeys.checkout_paymentMethod.tr(context: context),
+            style: AppStyles.textStyle13Bold,
           ),
 
           const SizedBox(height: 13),
 
-          // Row(
-          //   children: [
-          //     Spacer(),
-          //     Text(
-          //       "**** **** **** ${cardEntity.cardNumber!.split("")[0]}${cardEntity.cardNumber!.split("")[1]}${cardEntity.cardNumber!.split("")[2]}${cardEntity.cardNumber!.split("")[3]}",
-          //     ),
-          //     const SizedBox(width: 30),
-          //     Image.network(
-          //       errorBuilder: (context, error, stackTrace) {
-          //         return Icon(Icons.wallet);
-          //       },
-          //       kMasterCardIcon,
-          //       width: 53,
-          //       height: 34,
-          //     ),
-          //   ],
-          // ),
           Row(
             children: [
               Spacer(),
@@ -85,16 +52,13 @@ class PaymentMethodSummary extends StatelessWidget {
                       width: 50,
                       height: 50,
                     ),
-              // Text(
-              //   "PayedWith: $paymentMethod",
-              //   style: AppStyles.textStyle16Regular,
-              // ),
               const SizedBox(width: 30),
-              Image.network(
-                errorBuilder: (context, error, stackTrace) {
+              CachedNetworkImage(
+                
+                imageUrl: kMasterCardIcon,
+                errorWidget: (context, url, error) {
                   return Icon(Icons.wallet);
                 },
-                kMasterCardIcon,
                 width: 53,
                 height: 34,
               ),

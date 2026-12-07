@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/functions/get_specific_date.dart';
@@ -5,7 +6,7 @@ import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/cart/presentation/cubits/cart_cubit/cart_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/checkout.dart';
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_cubit.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_cubit.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,7 +45,7 @@ class LastOrdersBanner extends StatelessWidget {
               Spacer(),
               TextButton(
                 onPressed: () {
-                  var getMyOrdersCubit = context.read<GetMyOrdersCubit>();
+                  var getMyOrdersCubit = context.read<GetMyLastOrdersCubit>();
                   var cartCubit = context.read<CartCubit>();
                   context.push(
                     AppRoutes.yourLastOrders,
@@ -103,8 +104,11 @@ class LastOrdersBanner extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
-                  child: Image.network(
-                    orderEntity
+                  child: CachedNetworkImage(
+                    errorWidget: (context, url, error) {
+                      return Icon(Icons.download);
+                    },
+                    imageUrl: orderEntity
                         .cartEntity
                         .items[0]
                         .productEntity
@@ -167,7 +171,7 @@ class LastOrdersBanner extends StatelessWidget {
                     padding: EdgeInsets.all(6),
                   ),
                   onPressed: () {
-                    var getMyOrdersCubit = context.read<GetMyOrdersCubit>();
+                    var getMyOrdersCubit = context.read<GetMyLastOrdersCubit>();
                     var cartCubit = context.read<CartCubit>();
                     context.push(
                       AppRoutes.yourLastOrders,

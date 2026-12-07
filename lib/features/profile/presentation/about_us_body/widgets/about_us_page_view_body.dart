@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
-import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
+import 'package:ecommerce_clean_architecture/core/extensions/theme_extension.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
+import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 
 class AboutUsPageViewBody extends StatelessWidget {
@@ -28,7 +30,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                     style: AppStyles.textStyle13Regular.copyWith(
                       color: context.colors.textHint,
                     ),
-                    "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
+                    LocaleKeys.profile_aboutUs_intro.tr(context: context),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -36,7 +38,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                     style: AppStyles.textStyle13Regular.copyWith(
                       color: colorScheme.onSurface,
                     ),
-                    "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
+                    LocaleKeys.profile_aboutUs_selection.tr(context: context),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -44,7 +46,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                     style: AppStyles.textStyle13Regular.copyWith(
                       color: context.colors.textHint,
                     ),
-                    "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. ",
+                    LocaleKeys.profile_aboutUs_quality.tr(context: context),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -52,7 +54,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                     style: AppStyles.textStyle13Regular.copyWith(
                       color: colorScheme.onSurface,
                     ),
-                    "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
+                    LocaleKeys.profile_aboutUs_experience.tr(context: context),
                   ),
                   const SizedBox(height: 10),
                   Text(
@@ -60,7 +62,7 @@ class AboutUsPageViewBody extends StatelessWidget {
                     style: AppStyles.textStyle13Regular.copyWith(
                       color: colorScheme.onSurface,
                     ),
-                    "هنالك العديد من الأنواع المتوفرة لنصوص لوريم إيبسوم، ولكن الغالبية تم تعديلها بشكل ما عبر إدخال بعض النوادر أو الكلمات العشوائية إلى النص. إن كنت تريد أن تستخدم نص لوريم إيبسوم ما، عليك أن تتحقق أولاً أن ليس هناك أي كلمات أو عبارات محرجة أو غير لائقة مخبأة في هذا النص",
+                    LocaleKeys.profile_aboutUs_commitment.tr(context: context),
                   ),
                 ],
               ),

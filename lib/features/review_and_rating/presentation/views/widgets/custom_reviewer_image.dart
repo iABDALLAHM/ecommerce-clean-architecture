@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -21,12 +22,12 @@ class CustomReviewerImage extends StatelessWidget {
           backgroundColor: Colors.transparent,
           radius: 20,
           child: ClipOval(
-            child: Image.network(
+            child: CachedNetworkImage(
+              imageUrl: reviewerImageUrl,
               fit: BoxFit.cover,
               width: 50,
               height: 50,
-              reviewerImageUrl,
-              errorBuilder: (context, error, stackTrace) {
+              errorWidget: (context, url, error) {
                 return Icon(Icons.person);
               },
             ),

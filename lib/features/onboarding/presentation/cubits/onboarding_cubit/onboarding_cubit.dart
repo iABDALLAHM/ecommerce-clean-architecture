@@ -12,7 +12,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
   final LocalStorageRepository _localStorageRepository;
 
-  void handleSkipOnboarding() async {
+  Future<void> handleSkipOnboarding() async {
     emit(LoadingOnBoardingState());
     await _localStorageRepository.setBoolean(key: kOnBoardingSeen, value: true);
 

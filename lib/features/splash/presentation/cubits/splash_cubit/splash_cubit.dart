@@ -30,13 +30,13 @@ class SplashCubit extends Cubit<SplashState> {
     );
 
     if (isOnBoardingSeen) {
-      _handleIfOnboardingSeen();
+      await _handleIfOnboardingSeen();
     } else {
       emit(NavigateToOnboardingScreenState());
     }
   }
 
-  void _handleIfOnboardingSeen() async {
+  Future<void> _handleIfOnboardingSeen() async {
     var currentUserId = await _authRepository.getCurrentUserId();
     currentUserId.fold(
       (failure) {

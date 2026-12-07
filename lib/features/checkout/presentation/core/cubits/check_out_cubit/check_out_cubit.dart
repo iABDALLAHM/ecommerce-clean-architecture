@@ -1,5 +1,4 @@
 import 'package:ecommerce_clean_architecture/core/repositories/flutter_secure_storage_repository/secure_storage_repository.dart';
-import 'package:ecommerce_clean_architecture/core/services/get_it_service/get_it_service.dart';
 import 'package:ecommerce_clean_architecture/core/services/notification_service/push_notification_service.dart';
 import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_entity/cart_entity.dart';
 import 'package:ecommerce_clean_architecture/features/cart/domain/entities/cart_item_entity/cart_item_entity.dart';
@@ -14,11 +13,15 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class CheckOutCubit extends Cubit<CheckOutStates> {
-  CheckOutCubit({required SecureStorageRepository secureStorageRepository})
-    : super(InitialCheckOutState());
+  CheckOutCubit({
+    required SecureStorageRepository secureStorageRepository,
+    required this.pushNotificationService,
+  }) : super(InitialCheckOutState());
 
   late OrderEntity orderEntity;
   late CartEntity cartEntity;
+
+  final PushNotificationService pushNotificationService;
 
   void initializeOrder({
     CartEntity? cartEntity,
@@ -86,7 +89,9 @@ class CheckOutCubit extends Cubit<CheckOutStates> {
     emit(CheckOutLoadedState(orderEntity: orderEntity));
   }
 
-  void updateShippingOptions({required PaymentProvider provider}) async {
+  Future<void> updateShippingOptions({
+    required PaymentProvider provider,
+  }) async {
     final double subtotal = orderEntity.cartEntity.calculateTotalPrice();
 
     orderEntity.paymentDetailsEntity.provider = provider;
@@ -103,7 +108,7 @@ class CheckOutCubit extends Cubit<CheckOutStates> {
       orderEntity.paymentDetailsEntity.method = "cod";
     }
 
-    var token = await getIt.get<PushNotificationService>().getDeviceToken();
+    String? token = await pushNotificationService.getDeviceToken();
 
     orderEntity.fcmToken = token;
     emit(CheckOutLoadedState(orderEntity: orderEntity));

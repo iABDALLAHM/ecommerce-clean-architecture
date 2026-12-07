@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class CustomItemImage extends StatelessWidget {
@@ -10,7 +11,16 @@ class CustomItemImage extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 26, horizontal: 10),
       decoration: BoxDecoration(color: colorScheme.surfaceContainerLowest),
-      child: Center(child: Image.network(imageUrl, width: 53, height: 40)),
+      child: Center(
+        child: CachedNetworkImage(
+          imageUrl: imageUrl,
+          width: 53,
+          height: 40,
+          errorWidget: (context, url, error) {
+            return Icon(Icons.download);
+          },
+        ),
+      ),
     );
   }
 }

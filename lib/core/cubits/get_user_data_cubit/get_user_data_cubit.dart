@@ -17,7 +17,7 @@ class GetUserDataCubit extends Cubit<GetUserDataState> {
   final UserRepository _userRepository;
   final SecureStorageRepository _secureStorageRepository;
 
-  Future getUserData() async {
+  Future<void> getUserData() async {
     emit(LoadingGetUserDataState());
 
     var userId = await _secureStorageRepository.getData(key: keyUserId);

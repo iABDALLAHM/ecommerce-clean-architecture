@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 void showSnackBar(BuildContext context, {required String message}) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      duration: Duration(milliseconds: 450),
+      duration: Duration(seconds: 3),
       elevation: 0,
       backgroundColor: Theme.of(context).colorScheme.primary,
       behavior: SnackBarBehavior.floating,

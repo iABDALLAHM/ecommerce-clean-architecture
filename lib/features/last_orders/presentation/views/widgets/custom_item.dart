@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
@@ -38,7 +39,13 @@ class CustomItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
-            child: Image.network(itemImage, width: 30),
+            child: CachedNetworkImage(imageUrl: itemImage, width: 30
+            
+            ,
+          errorWidget: (context, url, error) {
+            return Icon(Icons.download);
+          },
+            ),
           ),
           const SizedBox(width: 10),
 

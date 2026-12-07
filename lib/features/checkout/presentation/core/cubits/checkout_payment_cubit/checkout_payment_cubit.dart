@@ -12,7 +12,7 @@ class CheckoutPaymentCubit extends Cubit<CheckoutPaymentState> {
        super(InitialCheckoutPaymentState());
 
   final CheckoutPaymentRepository _checkoutPaymentRepository;
-  void pay({
+  Future<void> pay({
     required PaymentProvider paymentProvider,
     required double amount,
   }) async {

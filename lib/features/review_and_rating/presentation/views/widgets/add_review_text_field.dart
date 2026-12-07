@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_state.dart';
@@ -58,12 +59,12 @@ class _AddReviewTextFieldState extends State<AddReviewTextField> {
               child: BlocBuilder<GetUserDataCubit, GetUserDataState>(
                 builder: (context, state) {
                   if (state is SuccessGetUserDataState) {
-                    return Image.network(
+                    return CachedNetworkImage(
+                      imageUrl: state.userEntity.userImage,
                       width: 30,
                       fit: BoxFit.cover,
                       height: 30,
-                      state.userEntity.userImage,
-                      errorBuilder: (context, error, stackTrace) {
+                      errorWidget: (context, url, error) {
                         return Icon(Icons.person);
                       },
                     );

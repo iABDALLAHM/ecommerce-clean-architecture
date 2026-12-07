@@ -20,7 +20,9 @@ class LoginCubit extends Cubit<LoginStates> {
 
   Future signIn({required String email, required String password}) async {
     emit(LoadingLoginState());
+    if(isClosed){
 
+    }
     var userID = await authRepo.signIn(email: email, password: password);
 
     userID.fold(
@@ -37,7 +39,7 @@ class LoginCubit extends Cubit<LoginStates> {
     );
   }
 
-  Future signInWithGoogle() async {
+  Future<void> signInWithGoogle() async {
     emit(LoadingLoginWithGoogleState());
     var result = await authRepo.signInWithGoogle();
 

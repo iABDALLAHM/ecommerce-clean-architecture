@@ -322,6 +322,18 @@ class CodegenLoader extends AssetLoader {
       "addNewPaymentMakeCardDefault": "جعل البطاقة افتراضية",
       "myFavoritePageAppBar": "المفضلة",
       "whoArePageAppBar": "من نحن",
+      "aboutUs": {
+        "intro":
+            "تسهل FruitHUB الاستمتاع بالفواكه الطازجة كل يوم، من خلال تجربة مريحة لاكتشاف فواكهك المفضلة وطلبها.",
+        "selection":
+            "نوفر مجموعة مختارة بعناية من الفواكه، نحرص على جودتها وطزاجتها ومذاقها اللذيذ.",
+        "quality":
+            "نسعى إلى جعل كل خطوة سهلة، بدءًا من تصفح المنتجات وقراءة التقييمات، وصولًا إلى إتمام طلبك.",
+        "experience":
+            "هدفنا أن نقدم تجربة تسوق سلسة وموثوقة، وأن نوصّل طلبك بعناية.",
+        "commitment":
+            "شكرًا لاختيارك FruitHUB. نعمل باستمرار على تحسين تجربتك.",
+      },
       "wantToLogOut": "هل ترغب في تسجيل الخروج؟",
       "okLogOut": "تأكيد",
       "idonot": "لا ارغب",
@@ -738,6 +750,18 @@ class CodegenLoader extends AssetLoader {
       "addNewPaymentMakeCardDefault": "Make Card Default",
       "myFavoritePageAppBar": "Favorites",
       "whoArePageAppBar": "About Us",
+      "aboutUs": {
+        "intro":
+            "FruitHUB makes it easier to enjoy fresh fruit every day, with a convenient way to discover and order your favorites.",
+        "selection":
+            "We offer a carefully selected range of fruits, chosen for their freshness, quality, and great taste.",
+        "quality":
+            "We work to make every step simple, from browsing products and reading reviews to placing your order.",
+        "experience":
+            "Our goal is to provide a smooth, reliable shopping experience and deliver your order with care.",
+        "commitment":
+            "Thank you for choosing FruitHUB. We are always working to make your experience better.",
+      },
       "wantToLogOut": "Are you sure you want to sign out?",
       "okLogOut": "Confirm",
       "idonot": "Cancel",

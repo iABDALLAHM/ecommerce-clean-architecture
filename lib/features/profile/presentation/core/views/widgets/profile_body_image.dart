@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_cubit.dart';
 import 'package:ecommerce_clean_architecture/core/cubits/get_user_data_cubit/get_user_data_state.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
@@ -34,7 +35,12 @@ class _ProfileBodyImageState extends State<ProfileBodyImage> {
                 width: 48,
                 height: 48,
                 child: ClipOval(
-                  child: Image.network(state.userEntity.userImage),
+                  child: CachedNetworkImage(
+                    errorWidget: (context, url, error) {
+                      return Icon(Icons.download);
+                    },
+                    imageUrl: state.userEntity.userImage,
+                  ),
                 ),
               );
             }

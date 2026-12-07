@@ -21,7 +21,7 @@ class _MakeCardAsDefaultState extends State<MakeCardAsDefault> {
           onTap: () {
             isSelected = !isSelected;
             setState(() {});
-            widget.onChange(!isSelected);
+            widget.onChange(isSelected);
           },
           child: Container(
             decoration: BoxDecoration(

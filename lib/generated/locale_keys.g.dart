@@ -375,6 +375,12 @@ abstract class LocaleKeys {
       'profile.addNewPaymentMakeCardDefault';
   static const profile_myFavoritePageAppBar = 'profile.myFavoritePageAppBar';
   static const profile_whoArePageAppBar = 'profile.whoArePageAppBar';
+  static const profile_aboutUs_intro = 'profile.aboutUs.intro';
+  static const profile_aboutUs_selection = 'profile.aboutUs.selection';
+  static const profile_aboutUs_quality = 'profile.aboutUs.quality';
+  static const profile_aboutUs_experience = 'profile.aboutUs.experience';
+  static const profile_aboutUs_commitment = 'profile.aboutUs.commitment';
+  static const profile_aboutUs = 'profile.aboutUs';
   static const profile_wantToLogOut = 'profile.wantToLogOut';
   static const profile_okLogOut = 'profile.okLogOut';
   static const profile_idonot = 'profile.idonot';

@@ -1,40 +1,42 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/repositories/flutter_secure_storage_repository/secure_storage_repository.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/domain/repositories/order_repository/orders_repository.dart';
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_state.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class GetMyOrdersCubit extends Cubit<GetMyOrdersState> {
-  GetMyOrdersCubit({
+class GetMyLastOrdersCubit extends Cubit<GetMyLastOrdersState> {
+  GetMyLastOrdersCubit({
     required OrdersRepository ordersRepository,
     required SecureStorageRepository secureStorageRepository,
   }) : _ordersRepository = ordersRepository,
        _secureStorageRepository = secureStorageRepository,
-       super(GetMyOrdersInitialState());
+       super(GetMyLastOrdersInitialState());
 
   final SecureStorageRepository _secureStorageRepository;
   final OrdersRepository _ordersRepository;
 
   Future getMyOrders() async {
     var userId = await _secureStorageRepository.getData(key: keyUserId);
-    emit(GetMyOrdersLoadingState());
+    emit(GetMyLastOrdersLoadingState());
     if (userId == null) {
       emit(
-        GetMyOrdersFailureState(errorMessage: "فشل  في إيجاد بيانات المستخدم"),
+        GetMyLastOrdersFailureState(
+          errorMessage: "فشل  في إيجاد بيانات المستخدم",
+        ),
       );
     } else {
       var result = await _ordersRepository.getOrders(userId: userId);
       result.fold(
         (l) {
-          emit(GetMyOrdersFailureState(errorMessage: l.message));
+          emit(GetMyLastOrdersFailureState(errorMessage: l.message));
         },
         (s) {
           if (s.isEmpty) {
-            emit(GetMyOrdersEmptyState());
+            emit(GetMyLastOrdersEmptyState());
           } else {
-            emit(GetMyOrdersSuccessState(listOfOrders: s));
+            emit(GetMyLastOrdersSuccessState(listOfOrders: s));
           }
         },
       );

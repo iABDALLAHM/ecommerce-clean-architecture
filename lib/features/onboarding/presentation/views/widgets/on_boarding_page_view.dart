@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce_clean_architecture/core/utils/assets.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
@@ -6,8 +8,13 @@ import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingPageView extends StatefulWidget {
-  const OnBoardingPageView({super.key, required this.pageController});
+  const OnBoardingPageView({
+    super.key,
+    required this.pageController,
+    required this.onPageChanged,
+  });
   final PageController pageController;
+  final Function(int) onPageChanged;
 
   @override
   State<OnBoardingPageView> createState() => _OnBoardingPageViewState();
@@ -19,6 +26,12 @@ class _OnBoardingPageViewState extends State<OnBoardingPageView> {
     var colorScheme = Theme.of(context).colorScheme;
 
     return PageView(
+      onPageChanged: (value) {
+        log("currentOnBoardingPage $value");
+        setState(() {
+          widget.onPageChanged(value);
+        });
+      },
       controller: widget.pageController,
       children: [
         OnBoardingPageViewItem(

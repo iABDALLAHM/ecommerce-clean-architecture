@@ -81,8 +81,8 @@ import 'package:ecommerce_clean_architecture/features/checkout/presentation/core
     as _i552;
 import 'package:ecommerce_clean_architecture/features/item_details/presentation/cubits/get_reviews_cubit/get_reviews_cubit.dart'
     as _i506;
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_cubit.dart'
-    as _i776;
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_cubit.dart'
+    as _i871;
 import 'package:ecommerce_clean_architecture/features/main/data/repositories/featured_products_repository/featured_products_repository_implementation.dart'
     as _i915;
 import 'package:ecommerce_clean_architecture/features/main/data/repositories/images_repository/images_repository_implementation.dart'
@@ -256,8 +256,8 @@ extension GetItInjectableX on _i174.GetIt {
         databaseService: gh<_i15.DatabaseService>(),
       ),
     );
-    gh.factory<_i776.GetMyOrdersCubit>(
-      () => _i776.GetMyOrdersCubit(
+    gh.factory<_i871.GetMyLastOrdersCubit>(
+      () => _i871.GetMyLastOrdersCubit(
         ordersRepository: gh<_i652.OrdersRepository>(),
         secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
@@ -318,6 +318,12 @@ extension GetItInjectableX on _i174.GetIt {
         secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
     );
+    gh.factory<_i196.CheckOutCubit>(
+      () => _i196.CheckOutCubit(
+        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
+        pushNotificationService: gh<_i278.PushNotificationService>(),
+      ),
+    );
     gh.lazySingleton<_i508.CheckoutPaymentRepository>(
       () => _i1018.CheckoutPaymentRepositoryImplementation(
         stripeService: gh<_i299.StripeService>(),
@@ -367,11 +373,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i677.GetNotificationsCubit>(
       () => _i677.GetNotificationsCubit(
         notificationRepo: gh<_i425.NotificationRepository>(),
-      ),
-    );
-    gh.factory<_i196.CheckOutCubit>(
-      () => _i196.CheckOutCubit(
-        secureStorageRepository: gh<_i562.SecureStorageRepository>(),
       ),
     );
     gh.factory<_i447.RegisterCubit>(

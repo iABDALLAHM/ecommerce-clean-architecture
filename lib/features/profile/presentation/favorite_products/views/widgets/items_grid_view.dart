@@ -11,6 +11,8 @@ class ItemsGridView extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         childAspectRatio: 163 / 214,
         crossAxisCount: 2,
+        mainAxisSpacing: 2,
+        crossAxisSpacing: 6,
       ),
       itemCount: products.length,
       itemBuilder: (context, index) {

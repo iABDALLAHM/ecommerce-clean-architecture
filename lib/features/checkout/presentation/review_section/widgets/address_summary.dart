@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ecommerce_clean_architecture/core/utils/app_colors.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_styles.dart';
 import 'package:ecommerce_clean_architecture/features/checkout/presentation/core/cubits/check_out_cubit/check_out_cubit.dart';
 import 'package:ecommerce_clean_architecture/generated/locale_keys.g.dart';
@@ -25,25 +24,9 @@ class AddressSummary extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                LocaleKeys.checkout_shippingAddress.tr(context: context),
-                style: AppStyles.textStyle13Bold,
-              ),
-              Spacer(),
-              Icon(Icons.edit_outlined, color: colorScheme.outline),
-              const SizedBox(width: 6),
-              Text(
-                LocaleKeys.checkout_shippingAddressEditButton.tr(
-                  context: context,
-                ),
-                style: AppStyles.textStyle13SemiBold.copyWith(
-                  color: context.colors.textHint,
-                ),
-              ),
-            ],
+          Text(
+            LocaleKeys.checkout_shippingAddress.tr(context: context),
+            style: AppStyles.textStyle13Bold,
           ),
           const SizedBox(height: 8),
           Row(

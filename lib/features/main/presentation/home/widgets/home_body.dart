@@ -1,7 +1,7 @@
 import 'package:ecommerce_clean_architecture/constants.dart';
 import 'package:ecommerce_clean_architecture/core/utils/app_routes.dart';
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_cubit.dart';
-import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_orders_cubit/get_my_orders_state.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_cubit.dart';
+import 'package:ecommerce_clean_architecture/features/last_orders/presentation/cubits/get_my_last_orders_cubit/get_my_last_orders_state.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/cubits/get_featured_product_cubit/get_featured_product_cubit.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/cubits/get_featured_product_cubit/get_featured_product_state.dart';
 import 'package:ecommerce_clean_architecture/features/main/presentation/home/cubits/products_cubit/products_cubit.dart';
@@ -38,7 +38,7 @@ class _HomeBodyState extends State<HomeBody> {
       }
     });
     context.read<ProductsCubit>().getProducts();
-    context.read<GetMyOrdersCubit>().getMyOrders();
+    context.read<GetMyLastOrdersCubit>().getMyOrders();
     context.read<GetNotificationsCubit>().getNotification();
     context.read<GetFeaturedProductCubit>().getFeaturedProducts();
     if (widget.oobCode.isNotEmpty) {
@@ -91,16 +91,16 @@ class _HomeBodyState extends State<HomeBody> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    BlocBuilder<GetMyOrdersCubit, GetMyOrdersState>(
+                    BlocBuilder<GetMyLastOrdersCubit, GetMyLastOrdersState>(
                       builder: (context, state) {
-                        if (state is GetMyOrdersSuccessState) {
+                        if (state is GetMyLastOrdersSuccessState) {
                           var listOfOrders = state.listOfOrders;
                           for (var item in listOfOrders) {
                             if (item.orderStatusEntity.orderDelivered == true) {
                               return LastOrdersBanner(orderEntity: item);
                             }
                           }
-                        } else if (state is GetMyOrdersLoadingState) {
+                        } else if (state is GetMyLastOrdersLoadingState) {
                           Center(child: CircularProgressIndicator());
                         }
                         return SizedBox();
