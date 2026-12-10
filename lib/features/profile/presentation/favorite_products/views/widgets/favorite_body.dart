@@ -44,7 +44,7 @@ class _FavoriteBodyState extends State<FavoriteBody> {
                 context: context,
               ),
               style: AppStyles.textStyle13SemiBold.copyWith(
-                color: colorScheme.onPrimary,
+                color: colorScheme.onSurface,
                 fontSize: 20,
               ),
             ),

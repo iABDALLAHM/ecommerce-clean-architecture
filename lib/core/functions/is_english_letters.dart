@@ -1,3 +1,5 @@
+// TODO البحث بالإنجليزي مبيشتغلش مع الحروف الكابيتال
 bool isEnglishLetters({required String text}) {
-  return RegExp('[a-z]').hasMatch(text.trim());
+  var trimText = text.trim();
+  return RegExp('[a-z]').hasMatch(trimText);
 }
